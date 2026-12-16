@@ -1,8 +1,8 @@
 # webspotter 部署与运行说明
 
-[方法原理与代码对照](docs/METHOD.md) · [逐请求数值案例](WebSpotter-work/analysis/trace-ablation/逐模块追踪与消融解读.md) · [English](README.en.md)
+[核心代码逐段解读](docs/CODE_WALKTHROUGH.md) · [方法原理](docs/METHOD.md) · [逐请求数值案例](WebSpotter-work/analysis/trace-ablation/逐模块追踪与消融解读.md) · [English](README.en.md)
 
-本项目通过命令行运行 WebSpotter 复现实验。本文说明环境安装、模型准备、实验启动、分阶段运行和结果位置。算法原理、核心源码解释和消融解读见 [docs/METHOD.md](docs/METHOD.md)。
+本项目通过命令行运行 WebSpotter 复现实验。本文说明环境安装、模型准备、实验启动、分阶段运行和结果位置。核心源码逐段解释见 [代码解读](docs/CODE_WALKTHROUGH.md)，算法原理和消融解读见 [方法文档](docs/METHOD.md)。
 
 仓库已经包含全部9个公开数据文件，以及小规模检测器、已计算归因和分析结果。初次运行仍需安装 Python 依赖，并准备 Nomic 文本模型缓存。
 
@@ -202,7 +202,7 @@ WebSpotter-work/.venv/bin/python WebSpotter-work/collect_results.py
 | 更新讲解 | [make_trace_report.py](WebSpotter-work/make_trace_report.py) | 根据实际分析结果生成Markdown报告 |
 | 汇总结果 | [collect_results.py](WebSpotter-work/collect_results.py) | 收集常规实验日志并生成CSV与JSON汇总 |
 
-检测器、归因、结构对齐和定位器的核心文件职责，集中放在[方法原理文档](docs/METHOD.md)。
+检测器、归因、结构对齐和定位器的函数、变量与输入输出，详见[核心代码逐段解读](docs/CODE_WALKTHROUGH.md)。
 
 ## 8. 数据检查与恢复
 
@@ -249,6 +249,7 @@ WebSpotter-work/.venv/bin/python WebSpotter-reproduction/rule_generation/extract
 
 ## 11. 项目文档与许可
 
+- [核心代码逐段解读](docs/CODE_WALKTHROUGH.md)：按文件和函数解释源码、变量、输入输出，最后串联执行流程。
 - [方法原理与代码对照](docs/METHOD.md)：模型结构、归因公式、语义对齐、定位特征及结果解释。
 - [逐请求数值案例](WebSpotter-work/analysis/trace-ablation/逐模块追踪与消融解读.md)：四条真实请求的完整中间输出。
 - [NOTICE.md](NOTICE.md)：原论文、官方代码、数据和本项目新增内容的归属。

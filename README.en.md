@@ -1,6 +1,6 @@
 # webspotter — Installation and execution
 
-[中文部署说明](README.md) · [Method and code walkthrough](docs/METHOD.md) · [Numerical request cases](WebSpotter-work/analysis/trace-ablation/逐模块追踪与消融解读.md)
+[中文部署说明](README.md) · [Method overview](docs/METHOD.md) · [Detailed code walkthrough (Chinese)](docs/CODE_WALKTHROUGH.md) · [Numerical request cases](WebSpotter-work/analysis/trace-ablation/逐模块追踪与消融解读.md)
 
 This project runs reproduction experiments from the command line. This page covers installation, commands and output locations. Algorithm explanations and ablation interpretation are in [docs/METHOD.md](docs/METHOD.md).
 

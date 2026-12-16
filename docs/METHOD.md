@@ -1,6 +1,6 @@
 # WebSpotter 方法原理与代码对照
 
-[部署与运行说明](../README.md) · [逐请求数值讲解](../WebSpotter-work/analysis/trace-ablation/逐模块追踪与消融解读.md) · [实验原始指标](../WebSpotter-work/analysis/trace-ablation/ablation.csv)
+[部署与运行说明](../README.md) · [核心代码逐段解读](CODE_WALKTHROUGH.md) · [逐请求数值讲解](../WebSpotter-work/analysis/trace-ablation/逐模块追踪与消融解读.md) · [实验原始指标](../WebSpotter-work/analysis/trace-ablation/ablation.csv)
 
 本文说明 WebSpotter 从请求检测到恶意位置定位的计算过程，并把各模块对应到仓库中的代码。环境安装、启动命令和日志排查见[部署说明](../README.md)。
 
