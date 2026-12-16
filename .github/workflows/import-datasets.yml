@@ -5,16 +5,13 @@ permissions:
   contents: read
 jobs:
   import:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.9'
       - name: Download all pinned original datasets and verify SHA256
-        run: python scripts/fetch_datasets.py --datasets all
+        run: python3 scripts/fetch_datasets.py --datasets all
       - name: Commit complete verified datasets to this repository
         run: |
           git config user.name 'github-actions[bot]'
