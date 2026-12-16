@@ -1,0 +1,38 @@
+{
+  "datasets/CSIC/test.jsonl": {
+    "sha256": "e1c17b72566092c4eddeeb4ef0f5c5985e379ffbb0935f6e5fd9feff7bc69dae",
+    "bytes": 2061254
+  },
+  "datasets/CSIC/train.jsonl": {
+    "sha256": "6aa2425c8e1a6852bdb1df45e0952ecfb3f4afef3b03576e0aeb0be2d6f28f3e",
+    "bytes": 6212729
+  },
+  "datasets/CVE/test.jsonl": {
+    "sha256": "446082f560fb26718aa5259b04ac6aff01cf6cb7c8a697f37911e0fcb05243ab",
+    "bytes": 3460980
+  },
+  "datasets/CVE/train.jsonl": {
+    "sha256": "2deeb23fbcabd0fc5b71158a6a882c2b89a61024abf1f7fd9ea57c69163ed753",
+    "bytes": 13103587
+  },
+  "datasets/FPAD-OOD/test.jsonl": {
+    "sha256": "d690b3650e2d65a740402ae36618bb3982f27c24f785b5304fd344c5bed4c32f",
+    "bytes": 7582478
+  },
+  "datasets/FPAD/test.jsonl": {
+    "sha256": "674cffc945c44d0858cae4a55db658dc7f38bc64e2d9f3f4ade64da2c0e1fc61",
+    "bytes": 4897708
+  },
+  "datasets/FPAD/train.jsonl": {
+    "sha256": "e450fd0a0de45e5ce29053b82573e703be5e30cf8e29f02a770fa27f60fef908",
+    "bytes": 11435138
+  },
+  "datasets/PKDD/test.jsonl": {
+    "sha256": "b2a9a4cda4dff600bd9012b21fceedadd1821937329a98321142698b65a6bf2c",
+    "bytes": 17261753
+  },
+  "datasets/PKDD/train.jsonl": {
+    "sha256": "2257b2f22cf91b06220d2b28e0f2f90ec1876a7546d80a3c5d1e929019107f86",
+    "bytes": 68905579
+  }
+}
