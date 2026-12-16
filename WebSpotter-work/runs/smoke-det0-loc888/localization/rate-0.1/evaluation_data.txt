@@ -1,0 +1,940 @@
+Request 0 Evaluation
+Original Text:
+Method:GET URL:tienda1/miembros/editar.jsp?modo=registro&login=joudrey&password=m3rodeador&nombre=Geraldina&apellidos=Arosemena&email=starr-fjelmose@cdgranadabaila.travel&dni=91350622G&direccion=C/ Virgen De Codes 171 7?G&ciudad=TirapuUNION ALL SELECT 'INJ'||'ECT'||'XXX',2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18--&cp=08650&provincia=C�diz&ntc=4291273223594568&B1=Registrar Body:
+HTTP Tokens:
+GET
+/tienda1
+/miembros
+/editar.jsp
+modo=registro
+login=joudrey
+password=m3rodeador
+nombre=Geraldina
+apellidos=Arosemena
+email=starr-fjelmose@cdgranadabaila.travel
+dni=91350622G
+direccion=C/ Virgen De Codes 171 7?G
+ciudad=TirapuUNION ALL SELECT 'INJ'||'ECT'||'XXX',2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18--
+cp=08650
+provincia=C�diz
+ntc=4291273223594568
+B1=Registrar
+Abnormal HTTP Tokens:
+ciudad=TirapuUNION ALL SELECT 'INJ'||'ECT'||'XXX',2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18--
+Abnormal HTTP Parts:
+ciudad=TirapuUNION ALL SELECT 'INJ'||'ECT'||'XXX',2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18--
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 1 Evaluation
+Original Text:
+Method:GET URL:tienda1/miembros/editar.jsp?modo=entrar&login=milt&password=BRUscatE&nombre=Besari�n&apellidos=Ciurans Mireles&email=hassell_cruttenden@ssextremadura.je&dni=69653229Y&direccion=Sin Sol 15, &ciudad=Sant Aniol de Finestres&cp=13380&provincia=Granada&ntc=5945564217195036&B1=<isindex action=javascript:alert(1) type=submit value=click> Body:
+HTTP Tokens:
+GET
+/tienda1
+/miembros
+/editar.jsp
+modo=entrar
+login=milt
+password=BRUscatE
+nombre=Besari�n
+apellidos=Ciurans Mireles
+email=hassell_cruttenden@ssextremadura.je
+dni=69653229Y
+direccion=Sin Sol 15, 
+ciudad=Sant Aniol de Finestres
+cp=13380
+provincia=Granada
+ntc=5945564217195036
+B1=<isindex action=javascript:alert(1) type=submit value=click>
+Abnormal HTTP Tokens:
+B1=<isindex action=javascript:alert(1) type=submit value=click>
+Abnormal HTTP Parts:
+B1=<isindex action=javascript:alert(1) type=submit value=click>
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 2 Evaluation
+Original Text:
+Method:GET URL:tienda1/publico/pagar.jsp?modo=registro&precio=8893&B1=Pasar por caja` WHERE 8810=8810 AND (SELECT*FROM(SELECT(SLEEP(2)))wjsk) limit 1# Body:
+HTTP Tokens:
+GET
+/tienda1
+/publico
+/pagar.jsp
+modo=registro
+precio=8893
+B1=Pasar por caja` WHERE 8810=8810 AND (SELECT*FROM(SELECT(SLEEP(2)))wjsk) limit 1#
+Abnormal HTTP Tokens:
+B1=Pasar por caja` WHERE 8810=8810 AND (SELECT*FROM(SELECT(SLEEP(2)))wjsk) limit 1#
+Abnormal HTTP Parts:
+B1=Pasar por caja` WHERE 8810=8810 AND (SELECT*FROM(SELECT(SLEEP(2)))wjsk) limit 1#
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 4 Evaluation
+Original Text:
+Method:GET URL:tienda1/publico/registro.jsp.jhtml?modo=insertar&login=joyann&password=mAN036A9&nombre=Mauricio&apellidos=Ruano Barril&email=gribbon@engibraltar.to&dni=22085830B&direccion=Calle Catoute 13, &ciudad=Salvale�n&cp=22728&provincia=Castell�n&ntc=5562206225092204&B1=Registrar Body:
+HTTP Tokens:
+GET
+/tienda1
+/publico
+/registro.jsp.jhtml
+modo=insertar
+login=joyann
+password=mAN036A9
+nombre=Mauricio
+apellidos=Ruano Barril
+email=gribbon@engibraltar.to
+dni=22085830B
+direccion=Calle Catoute 13, 
+ciudad=Salvale�n
+cp=22728
+provincia=Castell�n
+ntc=5562206225092204
+B1=Registrar
+Abnormal HTTP Tokens:
+/registro.jsp.jhtml
+email=gribbon@engibraltar.to
+B1=Registrar
+Abnormal HTTP Parts:
+/registro.jsp.jhtml
+email=gribbon@engibraltar.to
+B1=Registrar
+Evaluation Metrics - Precision: 0.3333, Recall: 1.0000, F1 Score: 0.5000, Accuracy: 0.8824, Jaccard Index: 0.3333
+--------------------------------------------------
+
+Request 5 Evaluation
+Original Text:
+Method:GET URL:tienda1/publico/<svg onload=alert(1)//?B2=Vaciar carrito Body:
+HTTP Tokens:
+GET
+/tienda1
+/publico
+/<svg onload=alert(1)
+B2=Vaciar carrito
+Abnormal HTTP Tokens:
+/<svg onload=alert(1)
+Abnormal HTTP Parts:
+/<svg onload=alert(1)
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 8 Evaluation
+Original Text:
+Method:POST URL:tienda1/'||(SELECT 'kgry' WHERE 4110=4110 OR (SELECT*FROM(SELECT(SLEEP(3)))kgry))||'/caracteristicas.jsp Body:id=2
+HTTP Tokens:
+POST
+/tienda1
+/'||(SELECT 'kgry' WHERE 4110=4110 OR (SELECT*FROM(SELECT(SLEEP(3)))kgry))||'
+/caracteristicas.jsp
+id=2
+Abnormal HTTP Tokens:
+/'||(SELECT 'kgry' WHERE 4110=4110 OR (SELECT*FROM(SELECT(SLEEP(3)))kgry))||'
+Abnormal HTTP Parts:
+/'||(SELECT 'kgry' WHERE 4110=4110 OR (SELECT*FROM(SELECT(SLEEP(3)))kgry))||'
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 10 Evaluation
+Original Text:
+Method:POST URL:tienda1/publico/script Body:B2=Vaciar carrito
+HTTP Tokens:
+POST
+/tienda1
+/publico
+/script
+B2=Vaciar carrito
+Abnormal HTTP Tokens:
+/script
+Abnormal HTTP Parts:
+/script
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 11 Evaluation
+Original Text:
+Method:GET URL:\..\..\..\WINDOWS\win.ini/publico/entrar.jsp?errorMsg=Credenciales incorrectas Body:
+HTTP Tokens:
+GET
+/\..\..\..\WINDOWS\win.ini
+/publico
+/entrar.jsp
+errorMsg=Credenciales incorrectas
+Abnormal HTTP Tokens:
+/\..\..\..\WINDOWS\win.ini
+/entrar.jsp
+Abnormal HTTP Parts:
+/\..\..\..\WINDOWS\win.ini
+/entrar.jsp
+Evaluation Metrics - Precision: 0.5000, Recall: 1.0000, F1 Score: 0.6667, Accuracy: 0.8000, Jaccard Index: 0.5000
+--------------------------------------------------
+
+Request 12 Evaluation
+Original Text:
+Method:POST URL:tienda1/miembros/editar.jsp Body:modo=registro&login=hoyer&password=roder�n.?\.?\.?\etc\issue&nombre=Celinda&apellidos=Bordagorry&email=concello@furgos.com.iq&dni=55912738Z&direccion=Cami�o Adelfas, 148, 5?G&ciudad=Sunyer&cp=08691&provincia=La Rioja&ntc=2951491745440888&B1=Pasar por caja
+HTTP Tokens:
+POST
+/tienda1
+/miembros
+/editar.jsp
+modo=registro
+login=hoyer
+password=roder�n.?\.?\.?\etc\issue
+nombre=Celinda
+apellidos=Bordagorry
+email=concello@furgos.com.iq
+dni=55912738Z
+direccion=Cami�o Adelfas, 148, 5?G
+ciudad=Sunyer
+cp=08691
+provincia=La Rioja
+ntc=2951491745440888
+B1=Pasar por caja
+Abnormal HTTP Tokens:
+password=roder�n.?\.?\.?\etc\issue
+Abnormal HTTP Parts:
+password=roder�n.?\.?\.?\etc\issue
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 13 Evaluation
+Original Text:
+Method:GET URL:tienda1/miembros/editar.jsp?modo=insertar&login=rechelle&password=ConsoNAmientO&nombre=Blandina&apellidos=Castellanos G�dia&email=<isindex action=javascript:alert(1) type=submit value=click>&dni=77293077J&direccion=C/ Carmen Tronchoni 23 &ciudad=Brabos&cp=09391&provincia=Baleares (Illes)&ntc=8928022470323777&B1=Confirmar Body:
+HTTP Tokens:
+GET
+/tienda1
+/miembros
+/editar.jsp
+modo=insertar
+login=rechelle
+password=ConsoNAmientO
+nombre=Blandina
+apellidos=Castellanos G�dia
+email=<isindex action=javascript:alert(1) type=submit value=click>
+dni=77293077J
+direccion=C/ Carmen Tronchoni 23 
+ciudad=Brabos
+cp=09391
+provincia=Baleares (Illes)
+ntc=8928022470323777
+B1=Confirmar
+Abnormal HTTP Tokens:
+email=<isindex action=javascript:alert(1) type=submit value=click>
+Abnormal HTTP Parts:
+email=<isindex action=javascript:alert(1) type=submit value=click>
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 14 Evaluation
+Original Text:
+Method:POST URL:tienda1/publico/web.tar.gz Body:id=1&nombre=Arist�n&precio=218&cantidad=79&B1=Pasar por caja
+HTTP Tokens:
+POST
+/tienda1
+/publico
+/web.tar.gz
+id=1
+nombre=Arist�n
+precio=218
+cantidad=79
+B1=Pasar por caja
+Abnormal HTTP Tokens:
+/web.tar.gz
+id=1
+Abnormal HTTP Parts:
+/web.tar.gzid=1
+Evaluation Metrics - Precision: 0.5000, Recall: 1.0000, F1 Score: 0.6667, Accuracy: 0.8889, Jaccard Index: 0.5000
+--------------------------------------------------
+
+Request 15 Evaluation
+Original Text:
+Method:POST URL:tienda1/publico/registro.jsp Body:modo=registro&login=magdiel&password=%c0%ae%c0%ae%u2216%c0%ae%c0%ae%u2216%c0%ae%c0%ae%u2216%c0%ae%c0%ae%u2216boot.ini&nombre=Iolaf&apellidos=Lupi�n Colombo&email=prevost_toby@ballobar.com.ad&dni=50781133P&direccion=Travesia De Fernando Sasiain 35 2?C&ciudad=Medina del Campo&cp=13630&provincia=Vizcaya&ntc=2717952590420573&B1=Pasar por caja
+HTTP Tokens:
+POST
+/tienda1
+/publico
+/registro.jsp
+modo=registro
+login=magdiel
+password=%c0%ae%c0%ae%u2216%c0%ae%c0%ae%u2216%c0%ae%c0%ae%u2216%c0%ae%c0%ae%u2216boot.ini
+nombre=Iolaf
+apellidos=Lupi�n Colombo
+email=prevost_toby@ballobar.com.ad
+dni=50781133P
+direccion=Travesia De Fernando Sasiain 35 2?C
+ciudad=Medina del Campo
+cp=13630
+provincia=Vizcaya
+ntc=2717952590420573
+B1=Pasar por caja
+Abnormal HTTP Tokens:
+password=%c0%ae%c0%ae%u2216%c0%ae%c0%ae%u2216%c0%ae%c0%ae%u2216%c0%ae%c0%ae%u2216boot.ini
+Abnormal HTTP Parts:
+password=%c0%ae%c0%ae%u2216%c0%ae%c0%ae%u2216%c0%ae%c0%ae%u2216%c0%ae%c0%ae%u2216boot.ini
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 16 Evaluation
+Original Text:
+Method:POST URL:tienda1/`-alert(1)">'onload="`<svg/1='/pagar.jsp Body:modo=entrar&precio=8569&B1=Confirmar
+HTTP Tokens:
+POST
+/tienda1
+/`-alert(1)">'onload="`<svg
+/1='
+/pagar.jsp
+modo=entrar
+precio=8569
+B1=Confirmar
+Abnormal HTTP Tokens:
+/`-alert(1)">'onload="`<svg
+/1='
+Abnormal HTTP Parts:
+/`-alert(1)">'onload="`<svg/1='
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 18 Evaluation
+Original Text:
+Method:GET URL:c:/system32/inetsrv/metabase.xml/publico/caracteristicas.jsp?id=2 Body:
+HTTP Tokens:
+GET
+/system32
+/inetsrv
+/metabase.xml
+/publico
+/caracteristicas.jsp
+id=2
+Abnormal HTTP Tokens:
+/system32
+/inetsrv
+/metabase.xml
+id=2
+Abnormal HTTP Parts:
+/system32/inetsrv/metabase.xml
+id=2
+Evaluation Metrics - Precision: 0.7500, Recall: 1.0000, F1 Score: 0.8571, Accuracy: 0.8571, Jaccard Index: 0.7500
+--------------------------------------------------
+
+Request 19 Evaluation
+Original Text:
+Method:GET URL:tienda1/publico/registro.jsp?modo=insertar&login=paton&password=H8m4es7O&nombre=Ian&apellidos=Juanals Fenollar&email=kussauer_brereton@showcarsmadrid.com.kp&dni=26015420M&direccion=c:/inetpub/wwwroot/index.asp&ciudad=Cru�lles, Monells i Sant Sadurn� de l'Heura&cp=12460&provincia=Alicante&ntc=6481855129498664&B1=Pasar por caja Body:
+HTTP Tokens:
+GET
+/tienda1
+/publico
+/registro.jsp
+modo=insertar
+login=paton
+password=H8m4es7O
+nombre=Ian
+apellidos=Juanals Fenollar
+email=kussauer_brereton@showcarsmadrid.com.kp
+dni=26015420M
+direccion=c:/inetpub/wwwroot/index.asp
+ciudad=Cru�lles, Monells i Sant Sadurn� de l'Heura
+cp=12460
+provincia=Alicante
+ntc=6481855129498664
+B1=Pasar por caja
+Abnormal HTTP Tokens:
+email=kussauer_brereton@showcarsmadrid.com.kp
+Abnormal HTTP Parts:
+email=kussauer_brereton@showcarsmadrid.com.kp
+Evaluation Metrics - Precision: 0.0000, Recall: 0.0000, F1 Score: 0.0000, Accuracy: 0.8824, Jaccard Index: 0.0000
+--------------------------------------------------
+
+Request 20 Evaluation
+Original Text:
+Method:GET URL:tienda1/publico/%2e%2e%2f%2e%68%74%61%63%63%65%73%73?errorMsg=Credenciales incorrectas Body:
+HTTP Tokens:
+GET
+/tienda1
+/publico
+/%2e%2e%2f%2e%68%74%61%63%63%65%73%73
+errorMsg=Credenciales incorrectas
+Abnormal HTTP Tokens:
+/%2e%2e%2f%2e%68%74%61%63%63%65%73%73
+Abnormal HTTP Parts:
+/%2e%2e%2f%2e%68%74%61%63%63%65%73%73
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 21 Evaluation
+Original Text:
+Method:POST URL:tienda1/miembros/editar.jsp Body:modo=registroOR 2947=LIKE('ABCDEFG',UPPER(HEX(RANDOMBLOB(1000000000/2))))&login=meese&password=6ven�cea&nombre=Perfecto&apellidos=Da Silva Kerber&email=shiller_neilson-terry@tacticlinks.mx&dni=24645898H&direccion=Catalanes, 137, 3?A&ciudad=Carrascal del R�o&cp=12450&provincia=Tarragona&ntc=0804362617171512&B1=Registrar
+HTTP Tokens:
+POST
+/tienda1
+/miembros
+/editar.jsp
+modo=registroOR 2947=LIKE('ABCDEFG',UPPER(HEX(RANDOMBLOB(1000000000/2))))
+login=meese
+password=6ven�cea
+nombre=Perfecto
+apellidos=Da Silva Kerber
+email=shiller_neilson-terry@tacticlinks.mx
+dni=24645898H
+direccion=Catalanes, 137, 3?A
+ciudad=Carrascal del R�o
+cp=12450
+provincia=Tarragona
+ntc=0804362617171512
+B1=Registrar
+Abnormal HTTP Tokens:
+password=6ven�cea
+email=shiller_neilson-terry@tacticlinks.mx
+B1=Registrar
+Abnormal HTTP Parts:
+password=6ven�cea
+email=shiller_neilson-terry@tacticlinks.mx
+B1=Registrar
+Evaluation Metrics - Precision: 0.0000, Recall: 0.0000, F1 Score: 0.0000, Accuracy: 0.7647, Jaccard Index: 0.0000
+--------------------------------------------------
+
+Request 22 Evaluation
+Original Text:
+Method:POST URL:tienda1/publico/registro.jsp Body:modo=insertar&login=froud&password=eNFEr5ZAr&nombre=Dayan&apellidos=Bastida Exiga&email=kaai@shamballa-pneuma.cr&dni=06773874Y&direccion=Calle Duque Cornejo, 153, &ciudad=Piera&cp=05200&provincia=�vila&ntc=<ScRiPt >prompt(905644094)</ScRiPt>&B1=A�adir al carrito
+HTTP Tokens:
+POST
+/tienda1
+/publico
+/registro.jsp
+modo=insertar
+login=froud
+password=eNFEr5ZAr
+nombre=Dayan
+apellidos=Bastida Exiga
+email=kaai@shamballa-pneuma.cr
+dni=06773874Y
+direccion=Calle Duque Cornejo, 153, 
+ciudad=Piera
+cp=05200
+provincia=�vila
+ntc=<ScRiPt >prompt(905644094)</ScRiPt>
+B1=A�adir al carrito
+Abnormal HTTP Tokens:
+ntc=<ScRiPt >prompt(905644094)</ScRiPt>
+Abnormal HTTP Parts:
+ntc=<ScRiPt >prompt(905644094)</ScRiPt>
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 23 Evaluation
+Original Text:
+Method:POST URL:tienda1/miembros/swagger/index.html Body:modo=insertar&login=trees&password=f8li48e3&nombre=Malen&apellidos=Agote Lledos&email=topol@buscadordevideos.td&dni=07648531L&direccion=Espigol 9, &ciudad=Naut Aran&cp=47191&provincia=Almer�a&ntc=1399422098640864&B1=A�adir al carrito
+HTTP Tokens:
+POST
+/tienda1
+/miembros
+/swagger
+/index.html
+modo=insertar
+login=trees
+password=f8li48e3
+nombre=Malen
+apellidos=Agote Lledos
+email=topol@buscadordevideos.td
+dni=07648531L
+direccion=Espigol 9, 
+ciudad=Naut Aran
+cp=47191
+provincia=Almer�a
+ntc=1399422098640864
+B1=A�adir al carrito
+Abnormal HTTP Tokens:
+/swagger
+/index.html
+Abnormal HTTP Parts:
+/swagger/index.html
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 24 Evaluation
+Original Text:
+Method:POST URL:tienda1/publico/images Body:id=2
+HTTP Tokens:
+POST
+/tienda1
+/publico
+/images
+id=2
+Abnormal HTTP Tokens:
+/images
+id=2
+Abnormal HTTP Parts:
+/imagesid=2
+Evaluation Metrics - Precision: 0.5000, Recall: 1.0000, F1 Score: 0.6667, Accuracy: 0.8000, Jaccard Index: 0.5000
+--------------------------------------------------
+
+Request 25 Evaluation
+Original Text:
+Method:POST URL:deploy.sh Body:B2=Vaciar carrito
+HTTP Tokens:
+POST
+/deploy.sh
+B2=Vaciar carrito
+Abnormal HTTP Tokens:
+/deploy.sh
+Abnormal HTTP Parts:
+/deploy.sh
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 27 Evaluation
+Original Text:
+Method:POST URL:tienda1/publico/;/swagger-ui.html Body:modo=entrar&login=csenar&password=7n0ali-2AR&nombre=Nicodemus&apellidos=Chaucon Caban�&email=voorhees@guejos.co&dni=93337800M&direccion=Calle Ramon y Cajal, S/N, 4?E&ciudad=Villava/Atarrabia&cp=45870&provincia=La Rioja&ntc=9543684554655455&B1=Entrar
+HTTP Tokens:
+POST
+/tienda1
+/publico
+/;
+/swagger-ui.html
+modo=entrar
+login=csenar
+password=7n0ali-2AR
+nombre=Nicodemus
+apellidos=Chaucon Caban�
+email=voorhees@guejos.co
+dni=93337800M
+direccion=Calle Ramon y Cajal, S/N, 4?E
+ciudad=Villava/Atarrabia
+cp=45870
+provincia=La Rioja
+ntc=9543684554655455
+B1=Entrar
+Abnormal HTTP Tokens:
+/;
+/swagger-ui.html
+Abnormal HTTP Parts:
+/;/swagger-ui.html
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 28 Evaluation
+Original Text:
+Method:POST URL:tienda1/miembros/editar.jsp Body:modo=insertar&login=franza&password=7ra0sp64t9r&nombre=<form onsubmit=alert(1)><input type=submit>&apellidos=Radresa Aja&email=montesano_wontner@pcvirus.tm&dni=10560589R&direccion=Herotodo 183, &ciudad=Cubillo del Campo&cp=25722&provincia=Zamora&ntc=6702564951251728&B1=Entrar
+HTTP Tokens:
+POST
+/tienda1
+/miembros
+/editar.jsp
+modo=insertar
+login=franza
+password=7ra0sp64t9r
+nombre=<form onsubmit=alert(1)><input type=submit>
+apellidos=Radresa Aja
+email=montesano_wontner@pcvirus.tm
+dni=10560589R
+direccion=Herotodo 183, 
+ciudad=Cubillo del Campo
+cp=25722
+provincia=Zamora
+ntc=6702564951251728
+B1=Entrar
+Abnormal HTTP Tokens:
+nombre=<form onsubmit=alert(1)><input type=submit>
+Abnormal HTTP Parts:
+nombre=<form onsubmit=alert(1)><input type=submit>
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 29 Evaluation
+Original Text:
+Method:GET URL:tienda1/publico/pagar.jsp?modo=insertar�����������%pc�����������%pc�����������%pcetc�%pcissue&precio=8005&B1=Confirmar Body:
+HTTP Tokens:
+GET
+/tienda1
+/publico
+/pagar.jsp
+modo=insertar�����������%pc�����������%pc�����������%pcetc�%pcissue
+precio=8005
+B1=Confirmar
+Abnormal HTTP Tokens:
+modo=insertar�����������%pc�����������%pc�����������%pcetc�%pcissue
+Abnormal HTTP Parts:
+modo=insertar�����������%pc�����������%pc�����������%pcetc�%pcissue
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 30 Evaluation
+Original Text:
+Method:POST URL:tienda1/publico/registro.jsp Body:modo=entrar&login=carron&password=8ienne2s6&nombre=Celerino&apellidos=Dalmau&email=mcavoy-zabczynski@discotecateatre.gt&dni=38747653J&direccion=Av. Carlos Marx S/N &ciudad=Altorric�n&cp=45634&provincia=Segovia&ntc=7752644300025700&B1=Registrar OR 1=1
+HTTP Tokens:
+POST
+/tienda1
+/publico
+/registro.jsp
+modo=entrar
+login=carron
+password=8ienne2s6
+nombre=Celerino
+apellidos=Dalmau
+email=mcavoy-zabczynski@discotecateatre.gt
+dni=38747653J
+direccion=Av. Carlos Marx S/N 
+ciudad=Altorric�n
+cp=45634
+provincia=Segovia
+ntc=7752644300025700
+B1=Registrar OR 1=1
+Abnormal HTTP Tokens:
+password=8ienne2s6
+email=mcavoy-zabczynski@discotecateatre.gt
+B1=Registrar OR 1=1
+Abnormal HTTP Parts:
+password=8ienne2s6
+email=mcavoy-zabczynski@discotecateatre.gt
+B1=Registrar OR 1=1
+Evaluation Metrics - Precision: 0.3333, Recall: 1.0000, F1 Score: 0.5000, Accuracy: 0.8824, Jaccard Index: 0.3333
+--------------------------------------------------
+
+Request 31 Evaluation
+Original Text:
+Method:GET URL:tienda1/UNION SELECT @@VERSION,SLEEP(5),USER(),BENCHMARK(1000000,MD5('A')),5,6,7,8,9,10,11,12,13,14,15/autenticar.jsp?modo=insertar&login=burke&pwd=pintado&remember=off&B1=Pasar por caja Body:
+HTTP Tokens:
+GET
+/tienda1
+/UNION SELECT @@VERSION,SLEEP(5),USER(),BENCHMARK(1000000,MD5('A')),5,6,7,8,9,10,11,12,13,14,15
+/autenticar.jsp
+modo=insertar
+login=burke
+pwd=pintado
+remember=off
+B1=Pasar por caja
+Abnormal HTTP Tokens:
+/UNION SELECT @@VERSION,SLEEP(5),USER(),BENCHMARK(1000000,MD5('A')),5,6,7,8,9,10,11,12,13,14,15
+Abnormal HTTP Parts:
+/UNION SELECT @@VERSION,SLEEP(5),USER(),BENCHMARK(1000000,MD5('A')),5,6,7,8,9,10,11,12,13,14,15
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 32 Evaluation
+Original Text:
+Method:GET URL:<x onmousedown=alert(1)>click this!/publico/registro.jsp?modo=registro&login=grande5&password=iNCR�Du69&nombre=Norma de la Cruz&apellidos=Puyal&email=jo-allen@engibraltar.zr&dni=41646336Y&direccion=La Rosaleda, 182, &ciudad=Argentona&cp=09146&provincia=Castell�n&ntc=1560378507135622&B1=Pasar por caja Body:
+HTTP Tokens:
+GET
+/<x onmousedown=alert(1)>click this!
+/publico
+/registro.jsp
+modo=registro
+login=grande5
+password=iNCR�Du69
+nombre=Norma de la Cruz
+apellidos=Puyal
+email=jo-allen@engibraltar.zr
+dni=41646336Y
+direccion=La Rosaleda, 182, 
+ciudad=Argentona
+cp=09146
+provincia=Castell�n
+ntc=1560378507135622
+B1=Pasar por caja
+Abnormal HTTP Tokens:
+/<x onmousedown=alert(1)>click this!
+Abnormal HTTP Parts:
+/<x onmousedown=alert(1)>click this!
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 33 Evaluation
+Original Text:
+Method:GET URL:tienda1/publico/entrar.jsp.sh.bak?errorMsg=Credenciales incorrectas Body:
+HTTP Tokens:
+GET
+/tienda1
+/publico
+/entrar.jsp.sh.bak
+errorMsg=Credenciales incorrectas
+Abnormal HTTP Tokens:
+/entrar.jsp.sh.bak
+Abnormal HTTP Parts:
+/entrar.jsp.sh.bak
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 34 Evaluation
+Original Text:
+Method:GET URL:tienda1/publico/anadir.jsp?id=3AND updatexml(rand(),concat(CHAR(126),version(),CHAR(126)),null)-&nombre=Salvia&precio=8086&cantidad=38&B1=Confirmar Body:
+HTTP Tokens:
+GET
+/tienda1
+/publico
+/anadir.jsp
+id=3AND updatexml(rand(),concat(CHAR(126),version(),CHAR(126)),null)-
+nombre=Salvia
+precio=8086
+cantidad=38
+B1=Confirmar
+Abnormal HTTP Tokens:
+id=3AND updatexml(rand(),concat(CHAR(126),version(),CHAR(126)),null)-
+Abnormal HTTP Parts:
+id=3AND updatexml(rand(),concat(CHAR(126),version(),CHAR(126)),null)-
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 35 Evaluation
+Original Text:
+Method:GET URL:tienda1/publico/app/kibana?modo=registro&login=rattray25&password=c3nDUCt9ro&nombre=Olaya&apellidos=Brivio&email=hostetler.temirova@campodegolf.com.cat&dni=12765802C&direccion=Sierra Del Gudar 98, &ciudad=Castellnou de Bages&cp=41340&provincia=Santa Cruz de Tenerife&ntc=7449583219109875&B1=A�adir al carrito Body:
+HTTP Tokens:
+GET
+/tienda1
+/publico
+/app
+/kibana
+modo=registro
+login=rattray25
+password=c3nDUCt9ro
+nombre=Olaya
+apellidos=Brivio
+email=hostetler.temirova@campodegolf.com.cat
+dni=12765802C
+direccion=Sierra Del Gudar 98, 
+ciudad=Castellnou de Bages
+cp=41340
+provincia=Santa Cruz de Tenerife
+ntc=7449583219109875
+B1=A�adir al carrito
+Abnormal HTTP Tokens:
+/app
+Abnormal HTTP Parts:
+/app
+Evaluation Metrics - Precision: 1.0000, Recall: 0.5000, F1 Score: 0.6667, Accuracy: 0.9444, Jaccard Index: 0.5000
+--------------------------------------------------
+
+Request 37 Evaluation
+Original Text:
+Method:GET URL:tienda1/publico/entrar.jsp?errorMsg=Credenciales incorrectas<iframe src="javascript:alert(1)"></iframe> Body:
+HTTP Tokens:
+GET
+/tienda1
+/publico
+/entrar.jsp
+errorMsg=Credenciales incorrectas<iframe src="javascript:alert(1)"></iframe>
+Abnormal HTTP Tokens:
+errorMsg=Credenciales incorrectas<iframe src="javascript:alert(1)"></iframe>
+Abnormal HTTP Parts:
+errorMsg=Credenciales incorrectas<iframe src="javascript:alert(1)"></iframe>
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 39 Evaluation
+Original Text:
+Method:POST URL:tienda1/publico/<iframe src="javascript:alert(1)"></iframe> Body:id=3&nombre=Rinaldo&precio=7590&cantidad=1&B1=Pasar por caja
+HTTP Tokens:
+POST
+/tienda1
+/publico
+/<iframe src="javascript:alert(1)"><
+/iframe>
+id=3
+nombre=Rinaldo
+precio=7590
+cantidad=1
+B1=Pasar por caja
+Abnormal HTTP Tokens:
+/<iframe src="javascript:alert(1)"><
+/iframe>
+id=3
+Abnormal HTTP Parts:
+/<iframe src="javascript:alert(1)"></iframe>id=3
+Evaluation Metrics - Precision: 0.6667, Recall: 1.0000, F1 Score: 0.8000, Accuracy: 0.9000, Jaccard Index: 0.6667
+--------------------------------------------------
+
+Request 40 Evaluation
+Original Text:
+Method:GET URL:tienda1/publico/registro.jsp?modo=registro&login=kasbia7&password=e4pi96a3&nombre=Kari&apellidos=Duset&email=hostetler.temirova@campodegolf.com.cat&dni=29431559T&direccion=Jose Incenga 14, &ciudad=Valle, El&cp=174631 AND (SELECT * FROM Users) = 1 &provincia=Huesca&ntc=6182859902637153&B1=Registrar Body:
+HTTP Tokens:
+GET
+/tienda1
+/publico
+/registro.jsp
+modo=registro
+login=kasbia7
+password=e4pi96a3
+nombre=Kari
+apellidos=Duset
+email=hostetler.temirova@campodegolf.com.cat
+dni=29431559T
+direccion=Jose Incenga 14, 
+ciudad=Valle, El
+cp=174631 AND (SELECT * FROM Users) = 1 
+provincia=Huesca
+ntc=6182859902637153
+B1=Registrar
+Abnormal HTTP Tokens:
+cp=174631 AND (SELECT * FROM Users) = 1 
+Abnormal HTTP Parts:
+cp=174631 AND (SELECT * FROM Users) = 1 
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 43 Evaluation
+Original Text:
+Method:POST URL:tienda1/publico/entrar.jsp Body:errorMsg=" AND (SELECT*FROM(SELECT(SLEEP(3)))gycv) limit 1#
+HTTP Tokens:
+POST
+/tienda1
+/publico
+/entrar.jsp
+errorMsg=" AND (SELECT*FROM(SELECT(SLEEP(3)))gycv) limit 1#
+Abnormal HTTP Tokens:
+errorMsg=" AND (SELECT*FROM(SELECT(SLEEP(3)))gycv) limit 1#
+Abnormal HTTP Parts:
+errorMsg=" AND (SELECT*FROM(SELECT(SLEEP(3)))gycv) limit 1#
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 44 Evaluation
+Original Text:
+Method:POST URL:tienda1/miembros/editar.jsp Body:modo=insertar&login=zimmerer&password=.../.�%qf.../.�%qf.../.�%qf.../.�%qf.../.�%qfwindows�%qfsystem32�%qfdrivers�%qfetc�%qfhosts&nombre=Ciro&apellidos=Djelti Malagela&email=cordon4@hojainformativas.je&dni=55570540X&direccion=Glorieta Pastrana, 17 1-B&ciudad=Gimialc�n&cp=49628&provincia=Palencia&ntc=2739690086559142&B1=Entrar
+HTTP Tokens:
+POST
+/tienda1
+/miembros
+/editar.jsp
+modo=insertar
+login=zimmerer
+password=.../.�%qf.../.�%qf.../.�%qf.../.�%qf.../.�%qfwindows�%qfsystem32�%qfdrivers�%qfetc�%qfhosts
+nombre=Ciro
+apellidos=Djelti Malagela
+email=cordon4@hojainformativas.je
+dni=55570540X
+direccion=Glorieta Pastrana, 17 1-B
+ciudad=Gimialc�n
+cp=49628
+provincia=Palencia
+ntc=2739690086559142
+B1=Entrar
+Abnormal HTTP Tokens:
+password=.../.�%qf.../.�%qf.../.�%qf.../.�%qf.../.�%qfwindows�%qfsystem32�%qfdrivers�%qfetc�%qfhosts
+Abnormal HTTP Parts:
+password=.../.�%qf.../.�%qf.../.�%qf.../.�%qf.../.�%qfwindows�%qfsystem32�%qfdrivers�%qfetc�%qfhosts
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 45 Evaluation
+Original Text:
+Method:GET URL:tienda1/miembros/.env.backup Body:
+HTTP Tokens:
+GET
+/tienda1
+/miembros
+/.env.backup
+Abnormal HTTP Tokens:
+
+Abnormal HTTP Parts:
+
+Evaluation Metrics - Precision: 0.0000, Recall: 0.0000, F1 Score: 0.0000, Accuracy: 0.7500, Jaccard Index: 0.0000
+--------------------------------------------------
+
+Request 46 Evaluation
+Original Text:
+Method:GET URL:tienda1/%uff0e%uff0e/boot.ini/pagar.jsp?modo=registro&precio=1638&B1=Entrar Body:
+HTTP Tokens:
+GET
+/tienda1
+/%uff0e%uff0e
+/boot.ini
+/pagar.jsp
+modo=registro
+precio=1638
+B1=Entrar
+Abnormal HTTP Tokens:
+/%uff0e%uff0e
+/boot.ini
+/pagar.jsp
+Abnormal HTTP Parts:
+/%uff0e%uff0e/boot.ini/pagar.jsp
+Evaluation Metrics - Precision: 0.6667, Recall: 1.0000, F1 Score: 0.8000, Accuracy: 0.8750, Jaccard Index: 0.6667
+--------------------------------------------------
+
+Request 47 Evaluation
+Original Text:
+Method:GET URL:tienda1/miembros/javascript://--></title></style></textarea></script><svg "//' onclick=alert()//?modo=entrar&login=brunton9&password=pan790ar&nombre=Siria&apellidos=Ezcurra Lo Cascio&email=maclachlan@sindns.ar&dni=28730070B&direccion=C/ Cristu Benditu, 112, 12?G&ciudad=Villaturde&cp=41340&provincia=Lleida&ntc=1903817695909125&B1=A�adir al carrito Body:
+HTTP Tokens:
+GET
+/tienda1
+/miembros
+/javascript:
+/--><
+/title><
+/style><
+/textarea><
+/script><svg "
+/' onclick=alert()
+modo=entrar
+login=brunton9
+password=pan790ar
+nombre=Siria
+apellidos=Ezcurra Lo Cascio
+email=maclachlan@sindns.ar
+dni=28730070B
+direccion=C/ Cristu Benditu, 112, 12?G
+ciudad=Villaturde
+cp=41340
+provincia=Lleida
+ntc=1903817695909125
+B1=A�adir al carrito
+Abnormal HTTP Tokens:
+/javascript:
+/--><
+/style><
+/textarea><
+/script><svg "
+/' onclick=alert()
+Abnormal HTTP Parts:
+/javascript:/--><
+/style></textarea></script><svg "/' onclick=alert()
+Evaluation Metrics - Precision: 1.0000, Recall: 0.8571, F1 Score: 0.9231, Accuracy: 0.9565, Jaccard Index: 0.8571
+--------------------------------------------------
+
+Request 48 Evaluation
+Original Text:
+Method:POST URL:' (SELECT 'ehyn' WHERE 1710=1710 OR (SELECT*FROM(SELECT(SLEEP(3)))ehyn)) '/publico/autenticar.jsp Body:modo=registro&login=vasilopo&pwd=albardinar&remember=off&B1=A�adir al carrito
+HTTP Tokens:
+POST
+/' (SELECT 'ehyn' WHERE 1710=1710 OR (SELECT*FROM(SELECT(SLEEP(3)))ehyn)) '
+/publico
+/autenticar.jsp
+modo=registro
+login=vasilopo
+pwd=albardinar
+remember=off
+B1=A�adir al carrito
+Abnormal HTTP Tokens:
+/' (SELECT 'ehyn' WHERE 1710=1710 OR (SELECT*FROM(SELECT(SLEEP(3)))ehyn)) '
+Abnormal HTTP Parts:
+/' (SELECT 'ehyn' WHERE 1710=1710 OR (SELECT*FROM(SELECT(SLEEP(3)))ehyn)) '
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+
+Request 49 Evaluation
+Original Text:
+Method:POST URL:tienda1/publico/registro.jsp Body:modo=registro&login=hoggatt&password=heinlein&nombre=Bernardette&apellidos=Royo Fama&email=bruzzese@audiosat.ar&dni=17621392B.../.��.../.��.../.��.../.��.../.��.../.��etc��issue&direccion=Calle Alto De Losl Llanos 193 &ciudad=Villanueva de San Carlos&cp=47317&provincia=�vila&ntc=2947419225874624&B1=Entrar
+HTTP Tokens:
+POST
+/tienda1
+/publico
+/registro.jsp
+modo=registro
+login=hoggatt
+password=heinlein
+nombre=Bernardette
+apellidos=Royo Fama
+email=bruzzese@audiosat.ar
+dni=17621392B.../.��.../.��.../.��.../.��.../.��.../.��etc��issue
+direccion=Calle Alto De Losl Llanos 193 
+ciudad=Villanueva de San Carlos
+cp=47317
+provincia=�vila
+ntc=2947419225874624
+B1=Entrar
+Abnormal HTTP Tokens:
+dni=17621392B.../.��.../.��.../.��.../.��.../.��.../.��etc��issue
+Abnormal HTTP Parts:
+dni=17621392B.../.��.../.��.../.��.../.��.../.��.../.��etc��issue
+Evaluation Metrics - Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accuracy: 1.0000, Jaccard Index: 1.0000
+--------------------------------------------------
+

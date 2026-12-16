@@ -1,0 +1,7 @@
+{
+  "model": "nomic-ai/nomic-embed-text-v1.5",
+  "dimension": 256,
+  "cached_revisions": [
+    "e9b6763023c676ca8431644204f50c2b100d9aab"
+  ]
+}

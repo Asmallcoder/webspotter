@@ -1,0 +1,13 @@
+{
+  "mode": "smoke",
+  "detector_seed": 0,
+  "localization_seed": 888,
+  "sample_rate": 0.1,
+  "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+  "paper_result": false,
+  "commit": "5cdebaa9738b94bccef22c6d88092e2f142162a2",
+  "data": {
+    "WebSpotter-work/runs/smoke-det0-loc888/data/FPAD/train.jsonl": "e17626eaf8820a3c83ac1839b30e16bfb6eeb303cebc6e1b19bdd04caf4a5af0",
+    "WebSpotter-work/runs/smoke-det0-loc888/data/FPAD/test.jsonl": "c6af8651b2a190091a44a58acd227d183e18f427b4f9e38e9a46a3d9d8854243"
+  }
+}

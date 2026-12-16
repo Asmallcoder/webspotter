@@ -1,0 +1,44 @@
+{
+  "FPAD/train.jsonl": {
+    "requests": 37779,
+    "labels": {
+      "0": 13040,
+      "3": 12889,
+      "4": 5091,
+      "1": 4794,
+      "2": 1965
+    },
+    "sha256": "e450fd0a0de45e5ce29053b82573e703be5e30cf8e29f02a770fa27f60fef908",
+    "duplicate_request_bodies": 0,
+    "attack_without_location": 0
+  },
+  "FPAD/test.jsonl": {
+    "requests": 16197,
+    "labels": {
+      "0": 5588,
+      "4": 2104,
+      "3": 5544,
+      "2": 848,
+      "1": 2113
+    },
+    "sha256": "674cffc945c44d0858cae4a55db658dc7f38bc64e2d9f3f4ade64da2c0e1fc61",
+    "duplicate_request_bodies": 0,
+    "attack_without_location": 0
+  },
+  "FPAD-OOD/test.jsonl": {
+    "requests": 21180,
+    "labels": {
+      "3": 8032,
+      "1": 4254,
+      "4": 7492,
+      "2": 1402
+    },
+    "sha256": "d690b3650e2d65a740402ae36618bb3982f27c24f785b5304fd344c5bed4c32f",
+    "duplicate_request_bodies": 0,
+    "attack_without_location": 0
+  },
+  "request_body_overlap": {
+    "FPAD/test.jsonl": 0,
+    "FPAD-OOD/test.jsonl": 0
+  }
+}

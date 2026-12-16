@@ -1,0 +1,32 @@
+{
+  "FPAD/train.jsonl": {
+    "requests": 37779,
+    "attacks": 24739,
+    "alignment_length_mismatch": 0,
+    "ground_truth_length_mismatch": 0,
+    "attack_without_malicious_msu": 38,
+    "truncated_requests": 50,
+    "attacks_with_fully_truncated_malicious_msu": 0,
+    "malicious_method_labels": 0
+  },
+  "FPAD/test.jsonl": {
+    "requests": 16197,
+    "attacks": 10609,
+    "alignment_length_mismatch": 0,
+    "ground_truth_length_mismatch": 0,
+    "attack_without_malicious_msu": 16,
+    "truncated_requests": 22,
+    "attacks_with_fully_truncated_malicious_msu": 0,
+    "malicious_method_labels": 0
+  },
+  "FPAD-OOD/test.jsonl": {
+    "requests": 21180,
+    "attacks": 21180,
+    "alignment_length_mismatch": 0,
+    "ground_truth_length_mismatch": 0,
+    "attack_without_malicious_msu": 185,
+    "truncated_requests": 87,
+    "attacks_with_fully_truncated_malicious_msu": 36,
+    "malicious_method_labels": 0
+  }
+}

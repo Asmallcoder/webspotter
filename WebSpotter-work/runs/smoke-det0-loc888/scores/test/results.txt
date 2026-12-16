@@ -1,0 +1,886 @@
+Original text: Method:GET URL:tienda1/miembros/editar.jsp?modo=registro&login=joudrey&password=m3rodeador&nombre=Geraldina&apellidos=Arosemena&email=starr-fjelmose@cdgranadabaila.travel&dni=91350622G&direccion=C/ Virgen De Codes 171 7?G&ciudad=TirapuUNION%20ALL%20SELECT%20'INJ'%7C%7C'ECT'%7C%7C'XXX',2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18--&cp=08650&provincia=C�diz&ntc=4291273223594568&B1=Registrar Body:
+Predicted label: 1, Prob: 0.3770
+True label: 1
+http Contributions:
+part: GET, score : -0.1151
+part: /tienda1, score : -0.3153
+part: /miembros, score : -0.1865
+part: /editar.jsp, score : -0.1140
+part: modo=registro, score : -0.0431
+part: login=joudrey, score : -0.1485
+part: password=m3rodeador, score : -0.1667
+part: nombre=Geraldina, score : -0.2256
+part: apellidos=Arosemena, score : -0.1070
+part: email=starr-fjelmose@cdgranadabaila.travel, score : -0.4651
+part: dni=91350622G, score : -0.1102
+part: direccion=C/ Virgen De Codes 171 7?G, score : -0.0433
+part: ciudad=TirapuUNION ALL SELECT 'INJ'||'ECT'||'XXX',2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18--, score : 3.4303
+part: cp=08650, score : -0.2253
+part: provincia=C�diz, score : -0.2403
+part: ntc=4291273223594568, score : -0.2126
+part: B1=Registrar, score : -0.1842
+Identified Attack Payloads: (mean_score:0.0310,std_dev:0.8555,threshold:0.8866)
+Part: ciudad=TirapuUNION ALL SELECT 'INJ'||'ECT'||'XXX',2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18--, Score: 3.4303
+Locations tag: ['<ModifiedURLkey>ciudad']
+used Locations: ['ciudad']
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+
+Original text: Method:GET URL:tienda1/miembros/editar.jsp?modo=entrar&login=milt&password=BRUscatE&nombre=Besari�n&apellidos=Ciurans Mireles&email=hassell_cruttenden@ssextremadura.je&dni=69653229Y&direccion=Sin Sol 15, &ciudad=Sant Aniol de Finestres&cp=13380&provincia=Granada&ntc=5945564217195036&B1=%3Cisindex%20action=javascript:alert(1)%20type=submit%20value=click%3E Body:
+Predicted label: 4, Prob: 0.8309
+True label: 4
+http Contributions:
+part: GET, score : -0.1279
+part: /tienda1, score : -0.0734
+part: /miembros, score : -0.0071
+part: /editar.jsp, score : 0.1922
+part: modo=entrar, score : 0.1852
+part: login=milt, score : -0.0364
+part: password=BRUscatE, score : -0.1851
+part: nombre=Besari�n, score : 0.0539
+part: apellidos=Ciurans Mireles, score : 0.0600
+part: email=hassell_cruttenden@ssextremadura.je, score : 0.0622
+part: dni=69653229Y, score : -0.1951
+part: direccion=Sin Sol 15, , score : -0.1104
+part: ciudad=Sant Aniol de Finestres, score : -0.1180
+part: cp=13380, score : 0.1542
+part: provincia=Granada, score : -0.0167
+part: ntc=5945564217195036, score : -0.0312
+part: B1=<isindex action=javascript:alert(1) type=submit value=click>, score : 2.2064
+Identified Attack Payloads: (mean_score:0.1184,std_dev:0.5346,threshold:0.6530)
+Part: B1=<isindex action=javascript:alert(1) type=submit value=click>, Score: 2.2064
+Locations tag: ['<ModifiedURLkey>B1']
+used Locations: ['B1']
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+
+Original text: Method:GET URL:tienda1/publico/pagar.jsp?modo=registro&precio=8893&B1=Pasar+por+caja%60%20WHERE%208810%3D8810%20AND%20(SELECT*FROM(SELECT(SLEEP(2)))wjsk)%20limit%201%23 Body:
+Predicted label: 1, Prob: 0.9379
+True label: 1
+http Contributions:
+part: GET, score : -0.1576
+part: /tienda1, score : -0.4134
+part: /publico, score : -0.2136
+part: /pagar.jsp, score : -0.5889
+part: modo=registro, score : -0.2392
+part: precio=8893, score : -0.4733
+part: B1=Pasar por caja` WHERE 8810=8810 AND (SELECT*FROM(SELECT(SLEEP(2)))wjsk) limit 1#, score : 4.7740
+Identified Attack Payloads: (mean_score:0.3840,std_dev:1.7979,threshold:2.1820)
+Part: B1=Pasar por caja` WHERE 8810=8810 AND (SELECT*FROM(SELECT(SLEEP(2)))wjsk) limit 1#, Score: 4.7740
+Locations tag: ['<ModifiedURLkey>B1']
+used Locations: ['B1']
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+
+Original text: Method:GET URL:tienda1/publico/registro.jsp.jhtml?modo=insertar&login=joyann&password=mAN036A9&nombre=Mauricio&apellidos=Ruano+Barril&email=gribbon%40engibraltar.to&dni=22085830B&direccion=Calle+Catoute+13%2C+&ciudad=Salvale%F3n&cp=22728&provincia=Castell%F3n&ntc=5562206225092204&B1=Registrar Body:
+Predicted label: 4, Prob: 0.4589
+True label: 2
+http Contributions:
+part: GET, score : -0.1157
+part: /tienda1, score : 0.0347
+part: /publico, score : 0.3544
+part: /registro.jsp.jhtml, score : 0.3039
+part: modo=insertar, score : 0.0753
+part: login=joyann, score : 0.0548
+part: password=mAN036A9, score : -0.2284
+part: nombre=Mauricio, score : -0.0299
+part: apellidos=Ruano Barril, score : 0.0630
+part: email=gribbon@engibraltar.to, score : 0.4000
+part: dni=22085830B, score : -0.0594
+part: direccion=Calle Catoute 13, , score : -0.0589
+part: ciudad=Salvale�n, score : 0.1106
+part: cp=22728, score : 0.0360
+part: provincia=Castell�n, score : 0.2072
+part: ntc=5562206225092204, score : 0.0051
+part: B1=Registrar, score : -0.2367
+Identified Attack Payloads: (mean_score:0.0539,std_dev:0.1763,threshold:0.2302)
+Part: /publico, Score: 0.3544
+Part: /registro.jsp.jhtml, Score: 0.3039
+Part: email=gribbon@engibraltar.to, Score: 0.4000
+Locations tag: ['<Path>registro.jsp.jhtml']
+used Locations: ['/registro.jsp.jhtml']
+Precision: 0.3333, Recall: 1.0000, F1 Score: 0.5000, Accurary: 0.8824, Jaccard Index: 0.3333
+
+Original text: Method:GET URL:tienda1/publico/%3Csvg%20onload%3Dalert%281%29//?B2=Vaciar+carrito Body:
+Predicted label: 4, Prob: 0.7790
+True label: 4
+http Contributions:
+part: GET, score : -0.2279
+part: /tienda1, score : -0.0220
+part: /publico, score : 0.4053
+part: /<svg onload=alert(1), score : 2.2735
+part: B2=Vaciar carrito, score : -0.3929
+Identified Attack Payloads: (mean_score:0.4072,std_dev:0.9707,threshold:1.3779)
+Part: /<svg onload=alert(1), Score: 2.2735
+Locations tag: ['<Path>%3Csvg%20onload%3Dalert%281%29']
+used Locations: ['/<svg onload=alert(1)']
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+
+Original text: Method:POST URL:tienda1/'%7C%7C(SELECT%20'kgry'%20WHERE%204110%3D4110%20OR%20(SELECT*FROM(SELECT(SLEEP(3)))kgry))%7C%7C'/caracteristicas.jsp Body:id=2
+Predicted label: 1, Prob: 0.9582
+True label: 1
+http Contributions:
+part: POST, score : -0.2725
+part: /tienda1, score : -0.5581
+part: /'||(SELECT 'kgry' WHERE 4110=4110 OR (SELECT*FROM(SELECT(SLEEP(3)))kgry))||', score : 4.3068
+part: /caracteristicas.jsp, score : -0.3987
+part: id=2, score : -0.2042
+Identified Attack Payloads: (mean_score:0.5747,std_dev:1.8700,threshold:2.4446)
+Part: /'||(SELECT 'kgry' WHERE 4110=4110 OR (SELECT*FROM(SELECT(SLEEP(3)))kgry))||', Score: 4.3068
+Locations tag: ["<Path>'%7C%7C(SELECT%20'kgry'%20WHERE%204110%3D4110%20OR%20(SELECT*FROM(SELECT(SLEEP(3)))kgry))%7C%7C'"]
+used Locations: ["/'||(SELECT 'kgry' WHERE 4110=4110 OR (SELECT*FROM(SELECT(SLEEP(3)))kgry))||'"]
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+
+Original text: Method:POST URL:tienda1/publico/script Body:B2=Vaciar+carrito
+Predicted label: 2, Prob: 0.4078
+True label: 2
+http Contributions:
+part: POST, score : -0.0453
+part: /tienda1, score : 1.2096
+part: /publico, score : 0.7719
+part: /script, score : -0.4117
+part: B2=Vaciar carrito, score : -0.4649
+Identified Attack Payloads: (mean_score:0.2119,std_dev:0.6666,threshold:0.8785)
+Part: /tienda1, Score: 1.2096
+Locations tag: ['<Path>script']
+used Locations: ['/script']
+Precision: 0.0000, Recall: 0.0000, F1 Score: 0.0000, Accurary: 0.6000, Jaccard Index: 0.0000
+
+Original text: Method:GET URL:%5C..%5C..%5C..%5CWINDOWS%5Cwin.ini/publico/entrar.jsp?errorMsg=Credenciales+incorrectas Body:
+Predicted label: 3, Prob: 0.3416
+True label: 3
+http Contributions:
+part: GET, score : 0.0712
+part: /\..\..\..\WINDOWS\win.ini, score : 0.5288
+part: /publico, score : -0.1915
+part: /entrar.jsp, score : -0.0158
+part: errorMsg=Credenciales incorrectas, score : 0.1643
+Identified Attack Payloads: (mean_score:0.1114,std_dev:0.2394,threshold:0.3508)
+Part: /\..\..\..\WINDOWS\win.ini, Score: 0.5288
+Locations tag: ['<Path>%5C..%5C..%5C..%5CWINDOWS%5Cwin.ini']
+used Locations: ['/\\..\\..\\..\\WINDOWS\\win.ini']
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+
+Original text: Method:POST URL:tienda1/miembros/editar.jsp Body:modo=registro&login=hoyer&password=roder%F3n.?%5c.?%5c.?%5cetc%5cissue&nombre=Celinda&apellidos=Bordagorry&email=concello@furgos.com.iq&dni=55912738Z&direccion=Cami�o Adelfas, 148, 5?G&ciudad=Sunyer&cp=08691&provincia=La Rioja&ntc=2951491745440888&B1=Pasar por caja
+Predicted label: 4, Prob: 0.4405
+True label: 3
+http Contributions:
+part: POST, score : -0.0073
+part: /tienda1, score : 0.0099
+part: /miembros, score : -0.0412
+part: /editar.jsp, score : 0.1534
+part: modo=registro, score : 0.2470
+part: login=hoyer, score : 0.0872
+part: password=roder�n.?\.?\.?\etc\issue, score : -0.0173
+part: nombre=Celinda, score : 0.1855
+part: apellidos=Bordagorry, score : 0.0198
+part: email=concello@furgos.com.iq, score : 0.0501
+part: dni=55912738Z, score : 0.2581
+part: direccion=Cami�o Adelfas, 148, 5?G, score : 0.0251
+part: ciudad=Sunyer, score : -0.0373
+part: cp=08691, score : 0.0625
+part: provincia=La Rioja, score : -0.2013
+part: ntc=2951491745440888, score : 0.3429
+part: B1=Pasar por caja, score : -0.0924
+Identified Attack Payloads: (mean_score:0.0615,std_dev:0.1343,threshold:0.1958)
+Part: modo=registro, Score: 0.2470
+Part: dni=55912738Z, Score: 0.2581
+Part: ntc=2951491745440888, Score: 0.3429
+Locations tag: ['<ModifiedBodykey>password']
+used Locations: ['password']
+Precision: 0.0000, Recall: 0.0000, F1 Score: 0.0000, Accurary: 0.7647, Jaccard Index: 0.0000
+
+Original text: Method:GET URL:tienda1/miembros/editar.jsp?modo=insertar&login=rechelle&password=ConsoNAmientO&nombre=Blandina&apellidos=Castellanos G�dia&email=%3Cisindex%20action=javascript:alert(1)%20type=submit%20value=click%3E&dni=77293077J&direccion=C/ Carmen Tronchoni 23 &ciudad=Brabos&cp=09391&provincia=Baleares (Illes)&ntc=8928022470323777&B1=Confirmar Body:
+Predicted label: 4, Prob: 0.8144
+True label: 4
+http Contributions:
+part: GET, score : -0.1279
+part: /tienda1, score : -0.0367
+part: /miembros, score : 0.0527
+part: /editar.jsp, score : 0.1983
+part: modo=insertar, score : -0.0144
+part: login=rechelle, score : -0.0309
+part: password=ConsoNAmientO, score : 0.1036
+part: nombre=Blandina, score : -0.0291
+part: apellidos=Castellanos G�dia, score : 0.0573
+part: email=<isindex action=javascript:alert(1) type=submit value=click>, score : 1.9228
+part: dni=77293077J, score : -0.1579
+part: direccion=C/ Carmen Tronchoni 23 , score : -0.0996
+part: ciudad=Brabos, score : -0.0484
+part: cp=09391, score : 0.0482
+part: provincia=Baleares (Illes), score : 0.0546
+part: ntc=8928022470323777, score : 0.2687
+part: B1=Confirmar, score : -0.1430
+Identified Attack Payloads: (mean_score:0.1187,std_dev:0.4645,threshold:0.5833)
+Part: email=<isindex action=javascript:alert(1) type=submit value=click>, Score: 1.9228
+Locations tag: ['<ModifiedURLkey>email']
+used Locations: ['email']
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+
+Original text: Method:POST URL:tienda1/publico/web.tar.gz Body:id=1&nombre=Arist%F3n&precio=218&cantidad=79&B1=Pasar+por+caja
+Predicted label: 4, Prob: 0.3438
+True label: 2
+http Contributions:
+part: POST, score : -0.1238
+part: /tienda1, score : 0.0368
+part: /publico, score : 0.4661
+part: /web.tar.gz, score : -0.1131
+part: id=1, score : 0.1533
+part: nombre=Arist�n, score : 0.4816
+part: precio=218, score : 0.0783
+part: cantidad=79, score : -0.0391
+part: B1=Pasar por caja, score : -0.2514
+Identified Attack Payloads: (mean_score:0.0765,std_dev:0.2404,threshold:0.3169)
+Part: /publico, Score: 0.4661
+Part: nombre=Arist�n, Score: 0.4816
+Locations tag: ['<Path>web.tar.gz']
+used Locations: ['/web.tar.gz']
+Precision: 0.0000, Recall: 0.0000, F1 Score: 0.0000, Accurary: 0.6667, Jaccard Index: 0.0000
+
+Original text: Method:POST URL:tienda1/publico/registro.jsp Body:modo=registro&login=magdiel&password=%25c0%25ae%25c0%25ae%u2216%25c0%25ae%25c0%25ae%u2216%25c0%25ae%25c0%25ae%u2216%25c0%25ae%25c0%25ae%u2216boot.ini&nombre=Iolaf&apellidos=Lupi�n Colombo&email=prevost_toby@ballobar.com.ad&dni=50781133P&direccion=Travesia De Fernando Sasiain 35 2?C&ciudad=Medina del Campo&cp=13630&provincia=Vizcaya&ntc=2717952590420573&B1=Pasar por caja
+Predicted label: 3, Prob: 0.4386
+True label: 3
+http Contributions:
+part: POST, score : -0.0485
+part: /tienda1, score : -0.2166
+part: /publico, score : -0.1553
+part: /registro.jsp, score : 0.3761
+part: modo=registro, score : -0.0047
+part: login=magdiel, score : -0.0832
+part: password=%c0%ae%c0%ae%u2216%c0%ae%c0%ae%u2216%c0%ae%c0%ae%u2216%c0%ae%c0%ae%u2216boot.ini, score : 1.9436
+part: nombre=Iolaf, score : -0.0520
+part: apellidos=Lupi�n Colombo, score : -0.0146
+part: email=prevost_toby@ballobar.com.ad, score : -0.3603
+part: dni=50781133P, score : 0.1151
+part: direccion=Travesia De Fernando Sasiain 35 2?C, score : -0.3475
+part: ciudad=Medina del Campo, score : -0.0848
+part: cp=13630, score : 0.1870
+part: provincia=Vizcaya, score : -0.0040
+part: ntc=2717952590420573, score : -0.2955
+part: B1=Pasar por caja, score : 0.0277
+Identified Attack Payloads: (mean_score:0.0578,std_dev:0.5052,threshold:0.5630)
+Part: password=%c0%ae%c0%ae%u2216%c0%ae%c0%ae%u2216%c0%ae%c0%ae%u2216%c0%ae%c0%ae%u2216boot.ini, Score: 1.9436
+Locations tag: ['<ModifiedBodykey>password']
+used Locations: ['password']
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+
+Original text: Method:POST URL:tienda1/%60-alert%281%29%22%3E%27onload%3D%22%60%3Csvg/1%3D%27/pagar.jsp Body:modo=entrar&precio=8569&B1=Confirmar
+Predicted label: 4, Prob: 0.7850
+True label: 4
+http Contributions:
+part: POST, score : -0.1291
+part: /tienda1, score : 0.0581
+part: /`-alert(1)">'onload="`<svg, score : 2.1908
+part: /1=', score : -0.1180
+part: /pagar.jsp, score : -0.1724
+part: modo=entrar, score : 0.1906
+part: precio=8569, score : 0.1183
+part: B1=Confirmar, score : -0.2941
+Identified Attack Payloads: (mean_score:0.2305,std_dev:0.7562,threshold:0.9868)
+Part: /`-alert(1)">'onload="`<svg, Score: 2.1908
+Locations tag: ['<Path>%60-alert%281%29%22%3E%27onload%3D%22%60%3Csvg/1%3D%27']
+used Locations: ['/`-alert(1)">\'onload="`<svg', "/1='"]
+Precision: 1.0000, Recall: 0.5000, F1 Score: 0.6667, Accurary: 0.8750, Jaccard Index: 0.5000
+
+Original text: Method:GET URL:c:/system32/inetsrv/metabase.xml/publico/caracteristicas.jsp?id=2 Body:
+Predicted label: 4, Prob: 0.3405
+True label: 3
+http Contributions:
+part: GET, score : -0.2733
+part: /system32, score : -0.0631
+part: /inetsrv, score : -0.1900
+part: /metabase.xml, score : 0.5993
+part: /publico, score : 0.5655
+part: /caracteristicas.jsp, score : 0.0288
+part: id=2, score : 0.0362
+Identified Attack Payloads: (mean_score:0.1005,std_dev:0.3218,threshold:0.4223)
+Part: /metabase.xml, Score: 0.5993
+Part: /publico, Score: 0.5655
+Locations tag: ['<Path>c:/system32/inetsrv/metabase.xml']
+used Locations: ['/c:', '/system32', '/inetsrv', '/metabase.xml']
+Precision: 0.5000, Recall: 0.2500, F1 Score: 0.3333, Accurary: 0.4286, Jaccard Index: 0.2000
+
+Original text: Method:GET URL:tienda1/publico/registro.jsp?modo=insertar&login=paton&password=H8m4es7O&nombre=Ian&apellidos=Juanals Fenollar&email=kussauer_brereton@showcarsmadrid.com.kp&dni=26015420M&direccion=c%3A%2Finetpub%2Fwwwroot%2Findex.asp&ciudad=Cru�lles, Monells i Sant Sadurn� de l'Heura&cp=12460&provincia=Alicante&ntc=6481855129498664&B1=Pasar por caja Body:
+Predicted label: 4, Prob: 0.4993
+True label: 3
+http Contributions:
+part: GET, score : -0.1290
+part: /tienda1, score : 0.0386
+part: /publico, score : 0.2707
+part: /registro.jsp, score : 0.1964
+part: modo=insertar, score : 0.1579
+part: login=paton, score : -0.0617
+part: password=H8m4es7O, score : 0.0018
+part: nombre=Ian, score : -0.0299
+part: apellidos=Juanals Fenollar, score : 0.2532
+part: email=kussauer_brereton@showcarsmadrid.com.kp, score : 0.1295
+part: dni=26015420M, score : -0.0169
+part: direccion=c:/inetpub/wwwroot/index.asp, score : -0.1010
+part: ciudad=Cru�lles, Monells i Sant Sadurn� de l'Heura, score : 0.1111
+part: cp=12460, score : 0.0571
+part: provincia=Alicante, score : 0.0717
+part: ntc=6481855129498664, score : 0.3239
+part: B1=Pasar por caja, score : -0.1453
+Identified Attack Payloads: (mean_score:0.0664,std_dev:0.1378,threshold:0.2042)
+Part: /publico, Score: 0.2707
+Part: apellidos=Juanals Fenollar, Score: 0.2532
+Part: ntc=6481855129498664, Score: 0.3239
+Locations tag: ['<ModifiedURLkey>direccion']
+used Locations: ['direccion']
+Precision: 0.0000, Recall: 0.0000, F1 Score: 0.0000, Accurary: 0.7647, Jaccard Index: 0.0000
+
+Original text: Method:GET URL:tienda1/publico/%252e%252e%252f%252e%2568%2574%2561%2563%2563%2565%2573%2573?errorMsg=Credenciales+incorrectas Body:
+Predicted label: 4, Prob: 0.4159
+True label: 3
+http Contributions:
+part: GET, score : -0.1557
+part: /tienda1, score : -0.0318
+part: /publico, score : 0.4326
+part: /%2e%2e%2f%2e%68%74%61%63%63%65%73%73, score : -0.4649
+part: errorMsg=Credenciales incorrectas, score : 1.0946
+Identified Attack Payloads: (mean_score:0.1750,std_dev:0.5429,threshold:0.7179)
+Part: errorMsg=Credenciales incorrectas, Score: 1.0946
+Locations tag: ['<Path>%252e%252e%252f%252e%2568%2574%2561%2563%2563%2565%2573%2573']
+used Locations: ['/%2e%2e%2f%2e%68%74%61%63%63%65%73%73']
+Precision: 0.0000, Recall: 0.0000, F1 Score: 0.0000, Accurary: 0.6000, Jaccard Index: 0.0000
+
+Original text: Method:POST URL:tienda1/miembros/editar.jsp Body:modo=registroOR 2947=LIKE('ABCDEFG',UPPER(HEX(RANDOMBLOB(1000000000/2))))&login=meese&password=6ven�cea&nombre=Perfecto&apellidos=Da Silva Kerber&email=shiller_neilson-terry@tacticlinks.mx&dni=24645898H&direccion=Catalanes, 137, 3?A&ciudad=Carrascal del R�o&cp=12450&provincia=Tarragona&ntc=0804362617171512&B1=Registrar
+Predicted label: 4, Prob: 0.4600
+True label: 1
+http Contributions:
+part: POST, score : -0.0427
+part: /tienda1, score : -0.0125
+part: /miembros, score : 0.0855
+part: /editar.jsp, score : 0.1547
+part: modo=registroOR 2947=LIKE('ABCDEFG',UPPER(HEX(RANDOMBLOB(1000000000/2)))), score : -0.1932
+part: login=meese, score : 0.1378
+part: password=6ven�cea, score : 0.2246
+part: nombre=Perfecto, score : 0.1697
+part: apellidos=Da Silva Kerber, score : 0.0162
+part: email=shiller_neilson-terry@tacticlinks.mx, score : 0.1334
+part: dni=24645898H, score : 0.1916
+part: direccion=Catalanes, 137, 3?A, score : -0.1019
+part: ciudad=Carrascal del R�o, score : -0.0649
+part: cp=12450, score : 0.0778
+part: provincia=Tarragona, score : -0.0139
+part: ntc=0804362617171512, score : 0.0826
+part: B1=Registrar, score : -0.1132
+Identified Attack Payloads: (mean_score:0.0430,std_dev:0.1170,threshold:0.1600)
+Part: password=6ven�cea, Score: 0.2246
+Part: nombre=Perfecto, Score: 0.1697
+Part: dni=24645898H, Score: 0.1916
+Locations tag: ['<ModifiedBodykey>modo']
+used Locations: ['modo']
+Precision: 0.0000, Recall: 0.0000, F1 Score: 0.0000, Accurary: 0.7647, Jaccard Index: 0.0000
+
+Original text: Method:POST URL:tienda1/publico/registro.jsp Body:modo=insertar&login=froud&password=eNFEr5ZAr&nombre=Dayan&apellidos=Bastida+Exiga&email=kaai%40shamballa-pneuma.cr&dni=06773874Y&direccion=Calle+Duque+Cornejo%2C+153%2C+&ciudad=Piera&cp=05200&provincia=%C1vila&ntc=%3CScRiPt%20%3Eprompt(905644094)%3C%2FScRiPt%3E&B1=A%F1adir+al+carrito
+Predicted label: 4, Prob: 0.6879
+True label: 4
+http Contributions:
+part: POST, score : -0.0040
+part: /tienda1, score : 0.0985
+part: /publico, score : 0.2778
+part: /registro.jsp, score : 0.2195
+part: modo=insertar, score : 0.1407
+part: login=froud, score : -0.0467
+part: password=eNFEr5ZAr, score : -0.1335
+part: nombre=Dayan, score : 0.1295
+part: apellidos=Bastida Exiga, score : 0.1800
+part: email=kaai@shamballa-pneuma.cr, score : -0.1720
+part: dni=06773874Y, score : -0.1558
+part: direccion=Calle Duque Cornejo, 153, , score : -0.1249
+part: ciudad=Piera, score : -0.0672
+part: cp=05200, score : -0.0308
+part: provincia=�vila, score : 0.1484
+part: ntc=<ScRiPt >prompt(905644094)</ScRiPt>, score : 1.5288
+part: B1=A�adir al carrito, score : -0.4114
+Identified Attack Payloads: (mean_score:0.0928,std_dev:0.3971,threshold:0.4899)
+Part: ntc=<ScRiPt >prompt(905644094)</ScRiPt>, Score: 1.5288
+Locations tag: ['<ModifiedBodykey>ntc']
+used Locations: ['ntc']
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+
+Original text: Method:POST URL:tienda1/miembros/swagger/index.html Body:modo=insertar&login=trees&password=f8li48e3&nombre=Malen&apellidos=Agote+Lledos&email=topol%40buscadordevideos.td&dni=07648531L&direccion=Espigol+9%2C+&ciudad=Naut+Aran&cp=47191&provincia=Almer%EDa&ntc=1399422098640864&B1=A%F1adir+al+carrito
+Predicted label: 4, Prob: 0.5183
+True label: 2
+http Contributions:
+part: POST, score : -0.0175
+part: /tienda1, score : -0.0100
+part: /miembros, score : 0.1661
+part: /swagger, score : -0.0245
+part: /index.html, score : 0.2410
+part: modo=insertar, score : 0.1515
+part: login=trees, score : -0.1064
+part: password=f8li48e3, score : 0.2069
+part: nombre=Malen, score : 0.1814
+part: apellidos=Agote Lledos, score : 0.0378
+part: email=topol@buscadordevideos.td, score : 0.1691
+part: dni=07648531L, score : -0.1050
+part: direccion=Espigol 9, , score : 0.1045
+part: ciudad=Naut Aran, score : 0.0368
+part: cp=47191, score : 0.0518
+part: provincia=Almer�a, score : 0.0439
+part: ntc=1399422098640864, score : 0.1594
+part: B1=A�adir al carrito, score : -0.2573
+Identified Attack Payloads: (mean_score:0.0572,std_dev:0.1264,threshold:0.1835)
+Part: /index.html, Score: 0.2410
+Part: password=f8li48e3, Score: 0.2069
+Locations tag: ['<Path>swagger/index.html']
+used Locations: ['/swagger', '/index.html']
+Precision: 0.5000, Recall: 0.5000, F1 Score: 0.5000, Accurary: 0.8889, Jaccard Index: 0.3333
+
+Original text: Method:POST URL:tienda1/publico/images Body:id=2
+Predicted label: 2, Prob: 0.3935
+True label: 2
+http Contributions:
+part: POST, score : -0.0939
+part: /tienda1, score : 1.1862
+part: /publico, score : 0.7214
+part: /images, score : -0.5128
+part: id=2, score : -0.2960
+Identified Attack Payloads: (mean_score:0.2010,std_dev:0.6458,threshold:0.8467)
+Part: /tienda1, Score: 1.1862
+Locations tag: ['<Path>images']
+used Locations: ['/images']
+Precision: 0.0000, Recall: 0.0000, F1 Score: 0.0000, Accurary: 0.6000, Jaccard Index: 0.0000
+
+Original text: Method:POST URL:deploy.sh Body:B2=Vaciar+carrito
+Predicted label: 4, Prob: 0.3102
+True label: 2
+http Contributions:
+part: POST, score : -0.0138
+part: /deploy.sh, score : 0.2588
+part: B2=Vaciar carrito, score : 0.1402
+Identified Attack Payloads: (mean_score:0.1284,std_dev:0.1116,threshold:0.2400)
+Part: /deploy.sh, Score: 0.2588
+Locations tag: ['<Path>deploy.sh']
+used Locations: ['/deploy.sh']
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+
+Original text: Method:POST URL:tienda1/publico/;/swagger-ui.html Body:modo=entrar&login=csenar&password=7n0ali-2AR&nombre=Nicodemus&apellidos=Chaucon+Caban%E9&email=voorhees%40guejos.co&dni=93337800M&direccion=Calle+Ramon+y+Cajal%2C+S%2FN%2C+4%3FE&ciudad=Villava%2FAtarrabia&cp=45870&provincia=La+Rioja&ntc=9543684554655455&B1=Entrar
+Predicted label: 4, Prob: 0.4883
+True label: 2
+http Contributions:
+part: POST, score : -0.0045
+part: /tienda1, score : 0.1076
+part: /publico, score : 0.3913
+part: /;, score : 0.0126
+part: /swagger-ui.html, score : 0.0790
+part: modo=entrar, score : 0.1431
+part: login=csenar, score : -0.0463
+part: password=7n0ali-2AR, score : 0.1419
+part: nombre=Nicodemus, score : 0.1726
+part: apellidos=Chaucon Caban�, score : 0.2301
+part: email=voorhees@guejos.co, score : 0.0040
+part: dni=93337800M, score : -0.0228
+part: direccion=Calle Ramon y Cajal, S/N, 4?E, score : -0.2073
+part: ciudad=Villava/Atarrabia, score : -0.0770
+part: cp=45870, score : -0.0444
+part: provincia=La Rioja, score : -0.0749
+part: ntc=9543684554655455, score : 0.1455
+part: B1=Entrar, score : -0.0509
+Identified Attack Payloads: (mean_score:0.0500,std_dev:0.1359,threshold:0.1859)
+Part: /publico, Score: 0.3913
+Part: apellidos=Chaucon Caban�, Score: 0.2301
+Locations tag: ['<Path>;/swagger-ui.html']
+used Locations: ['/;', '/swagger-ui.html']
+Precision: 0.0000, Recall: 0.0000, F1 Score: 0.0000, Accurary: 0.7778, Jaccard Index: 0.0000
+
+Original text: Method:POST URL:tienda1/miembros/editar.jsp Body:modo=insertar&login=franza&password=7ra0sp64t9r&nombre=<form onsubmit=alert(1)><input type=submit>&apellidos=Radresa Aja&email=montesano_wontner@pcvirus.tm&dni=10560589R&direccion=Herotodo 183, &ciudad=Cubillo del Campo&cp=25722&provincia=Zamora&ntc=6702564951251728&B1=Entrar
+Predicted label: 4, Prob: 0.8687
+True label: 4
+http Contributions:
+part: POST, score : -0.0385
+part: /tienda1, score : -0.0254
+part: /miembros, score : -0.0281
+part: /editar.jsp, score : 0.2061
+part: modo=insertar, score : 0.0719
+part: login=franza, score : -0.0816
+part: password=7ra0sp64t9r, score : 0.1983
+part: nombre=<form onsubmit=alert(1)><input type=submit>, score : 2.5430
+part: apellidos=Radresa Aja, score : 0.2434
+part: email=montesano_wontner@pcvirus.tm, score : -0.0312
+part: dni=10560589R, score : -0.1354
+part: direccion=Herotodo 183, , score : -0.3902
+part: ciudad=Cubillo del Campo, score : 0.0093
+part: cp=25722, score : 0.0798
+part: provincia=Zamora, score : -0.0290
+part: ntc=6702564951251728, score : -0.1971
+part: B1=Entrar, score : -0.0844
+Identified Attack Payloads: (mean_score:0.1359,std_dev:0.6199,threshold:0.7559)
+Part: nombre=<form onsubmit=alert(1)><input type=submit>, Score: 2.5430
+Locations tag: ['<ModifiedBodykey>nombre']
+used Locations: ['nombre']
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+
+Original text: Method:GET URL:tienda1/publico/pagar.jsp?modo=insertar%F8%80%80%80%AE%F8%80%80%80%AE%C1%pc%F8%80%80%80%AE%F8%80%80%80%AE%C1%pc%F8%80%80%80%AE%F8%80%80%80%AE%C1%pcetc%C1%pcissue&precio=8005&B1=Confirmar Body:
+Predicted label: 3, Prob: 0.4910
+True label: 3
+http Contributions:
+part: GET, score : 0.0608
+part: /tienda1, score : -0.4769
+part: /publico, score : -0.1398
+part: /pagar.jsp, score : -0.2240
+part: modo=insertar�����������%pc�����������%pc�����������%pcetc�%pcissue, score : 2.1577
+part: precio=8005, score : -0.2475
+part: B1=Confirmar, score : 0.0290
+Identified Attack Payloads: (mean_score:0.1656,std_dev:0.8304,threshold:0.9960)
+Part: modo=insertar�����������%pc�����������%pc�����������%pcetc�%pcissue, Score: 2.1577
+Locations tag: ['<ModifiedURLkey>modo']
+used Locations: ['modo']
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+
+Original text: Method:POST URL:tienda1/publico/registro.jsp Body:modo=entrar&login=carron&password=8ienne2s6&nombre=Celerino&apellidos=Dalmau&email=mcavoy-zabczynski@discotecateatre.gt&dni=38747653J&direccion=Av. Carlos Marx S/N &ciudad=Altorric�n&cp=45634&provincia=Segovia&ntc=7752644300025700&B1=Registrar OR 1=1
+Predicted label: 4, Prob: 0.4412
+True label: 1
+http Contributions:
+part: POST, score : 0.0010
+part: /tienda1, score : 0.1108
+part: /publico, score : 0.3781
+part: /registro.jsp, score : 0.2329
+part: modo=entrar, score : 0.2403
+part: login=carron, score : -0.0608
+part: password=8ienne2s6, score : 0.0420
+part: nombre=Celerino, score : 0.1477
+part: apellidos=Dalmau, score : -0.0483
+part: email=mcavoy-zabczynski@discotecateatre.gt, score : 0.1294
+part: dni=38747653J, score : 0.0528
+part: direccion=Av. Carlos Marx S/N , score : -0.1898
+part: ciudad=Altorric�n, score : 0.1548
+part: cp=45634, score : -0.0410
+part: provincia=Segovia, score : 0.0193
+part: ntc=7752644300025700, score : -0.1275
+part: B1=Registrar OR 1=1, score : -0.1506
+Identified Attack Payloads: (mean_score:0.0524,std_dev:0.1477,threshold:0.2001)
+Part: /publico, Score: 0.3781
+Part: /registro.jsp, Score: 0.2329
+Part: modo=entrar, Score: 0.2403
+Locations tag: ['<ModifiedBodykey>B1']
+used Locations: ['B1']
+Precision: 0.0000, Recall: 0.0000, F1 Score: 0.0000, Accurary: 0.7647, Jaccard Index: 0.0000
+
+Original text: Method:GET URL:tienda1/UNION%20SELECT%20%40%40VERSION%2CSLEEP%285%29%2CUSER%28%29%2CBENCHMARK%281000000%2CMD5%28%27A%27%29%29%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15/autenticar.jsp?modo=insertar&login=burke&pwd=pintado&remember=off&B1=Pasar por caja Body:
+Predicted label: 1, Prob: 0.8162
+True label: 1
+http Contributions:
+part: GET, score : -0.1501
+part: /tienda1, score : -0.3521
+part: /UNION SELECT @@VERSION,SLEEP(5),USER(),BENCHMARK(1000000,MD5('A')),5,6,7,8,9,10,11,12,13,14,15, score : 4.3300
+part: /autenticar.jsp, score : -0.5798
+part: modo=insertar, score : -0.2111
+part: login=burke, score : -0.2674
+part: pwd=pintado, score : -0.1460
+part: remember=off, score : -0.3574
+part: B1=Pasar por caja, score : -0.1694
+Identified Attack Payloads: (mean_score:0.2330,std_dev:1.4544,threshold:1.6873)
+Part: /UNION SELECT @@VERSION,SLEEP(5),USER(),BENCHMARK(1000000,MD5('A')),5,6,7,8,9,10,11,12,13,14,15, Score: 4.3300
+Locations tag: ['<Path>UNION%20SELECT%20%40%40VERSION%2CSLEEP%285%29%2CUSER%28%29%2CBENCHMARK%281000000%2CMD5%28%27A%27%29%29%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15']
+used Locations: ["/UNION SELECT @@VERSION,SLEEP(5),USER(),BENCHMARK(1000000,MD5('A')),5,6,7,8,9,10,11,12,13,14,15"]
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+
+Original text: Method:GET URL:%3Cx%20onmousedown%3Dalert%281%29%3Eclick%20this%21/publico/registro.jsp?modo=registro&login=grande5&password=iNCR�Du69&nombre=Norma de la Cruz&apellidos=Puyal&email=jo-allen@engibraltar.zr&dni=41646336Y&direccion=La Rosaleda, 182, &ciudad=Argentona&cp=09146&provincia=Castell�n&ntc=1560378507135622&B1=Pasar por caja Body:
+Predicted label: 4, Prob: 0.8273
+True label: 4
+http Contributions:
+part: GET, score : -0.1055
+part: /<x onmousedown=alert(1)>click this!, score : 2.6714
+part: /publico, score : 0.2391
+part: /registro.jsp, score : 0.0163
+part: modo=registro, score : 0.1346
+part: login=grande5, score : -0.0794
+part: password=iNCR�Du69, score : -0.0759
+part: nombre=Norma de la Cruz, score : 0.0019
+part: apellidos=Puyal, score : 0.0678
+part: email=jo-allen@engibraltar.zr, score : -0.0141
+part: dni=41646336Y, score : -0.1038
+part: direccion=La Rosaleda, 182, , score : -0.0991
+part: ciudad=Argentona, score : 0.0098
+part: cp=09146, score : 0.1492
+part: provincia=Castell�n, score : -0.0144
+part: ntc=1560378507135622, score : -0.2615
+part: B1=Pasar por caja, score : -0.2577
+Identified Attack Payloads: (mean_score:0.1340,std_dev:0.6468,threshold:0.7808)
+Part: /<x onmousedown=alert(1)>click this!, Score: 2.6714
+Locations tag: ['<Path>%3Cx%20onmousedown%3Dalert%281%29%3Eclick%20this%21']
+used Locations: ['/<x onmousedown=alert(1)>click this!']
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+
+Original text: Method:GET URL:tienda1/publico/entrar.jsp.sh.bak?errorMsg=Credenciales+incorrectas Body:
+Predicted label: 2, Prob: 0.4786
+True label: 2
+http Contributions:
+part: GET, score : 0.2535
+part: /tienda1, score : 0.9554
+part: /publico, score : 0.6996
+part: /entrar.jsp.sh.bak, score : -0.4884
+part: errorMsg=Credenciales incorrectas, score : -0.0090
+Identified Attack Payloads: (mean_score:0.2822,std_dev:0.5112,threshold:0.7935)
+Part: /tienda1, Score: 0.9554
+Locations tag: ['<Path>entrar.jsp.sh.bak']
+used Locations: ['/entrar.jsp.sh.bak']
+Precision: 0.0000, Recall: 0.0000, F1 Score: 0.0000, Accurary: 0.6000, Jaccard Index: 0.0000
+
+Original text: Method:GET URL:tienda1/publico/anadir.jsp?id=3AND%20updatexml(rand(),concat(CHAR(126),version(),CHAR(126)),null)-&nombre=Salvia&precio=8086&cantidad=38&B1=Confirmar Body:
+Predicted label: 4, Prob: 0.5080
+True label: 1
+http Contributions:
+part: GET, score : -0.1140
+part: /tienda1, score : 0.0881
+part: /publico, score : 0.2955
+part: /anadir.jsp, score : -0.0676
+part: id=3AND updatexml(rand(),concat(CHAR(126),version(),CHAR(126)),null)-, score : 0.2480
+part: nombre=Salvia, score : 0.1832
+part: precio=8086, score : -0.0084
+part: cantidad=38, score : 0.0260
+part: B1=Confirmar, score : 0.1282
+Identified Attack Payloads: (mean_score:0.0866,std_dev:0.1323,threshold:0.2189)
+Part: /publico, Score: 0.2955
+Part: id=3AND updatexml(rand(),concat(CHAR(126),version(),CHAR(126)),null)-, Score: 0.2480
+Locations tag: ['<ModifiedURLkey>id']
+used Locations: ['id']
+Precision: 0.5000, Recall: 1.0000, F1 Score: 0.6667, Accurary: 0.8889, Jaccard Index: 0.5000
+
+Original text: Method:GET URL:tienda1/publico/app/kibana?modo=registro&login=rattray25&password=c3nDUCt9ro&nombre=Olaya&apellidos=Brivio&email=hostetler.temirova%40campodegolf.com.cat&dni=12765802C&direccion=Sierra+Del+Gudar+98%2C+&ciudad=Castellnou+de+Bages&cp=41340&provincia=Santa+Cruz+de+Tenerife&ntc=7449583219109875&B1=A%F1adir+al+carrito Body:
+Predicted label: 4, Prob: 0.4423
+True label: 2
+http Contributions:
+part: GET, score : -0.1217
+part: /tienda1, score : 0.0530
+part: /publico, score : 0.3612
+part: /app, score : -0.0378
+part: /kibana, score : 0.0807
+part: modo=registro, score : 0.2212
+part: login=rattray25, score : 0.0511
+part: password=c3nDUCt9ro, score : -0.0347
+part: nombre=Olaya, score : -0.0494
+part: apellidos=Brivio, score : 0.0582
+part: email=hostetler.temirova@campodegolf.com.cat, score : -0.0962
+part: dni=12765802C, score : -0.0941
+part: direccion=Sierra Del Gudar 98, , score : -0.0175
+part: ciudad=Castellnou de Bages, score : 0.1979
+part: cp=41340, score : 0.2081
+part: provincia=Santa Cruz de Tenerife, score : 0.2057
+part: ntc=7449583219109875, score : 0.2827
+part: B1=A�adir al carrito, score : -0.3281
+Identified Attack Payloads: (mean_score:0.0522,std_dev:0.1660,threshold:0.2183)
+Part: /publico, Score: 0.3612
+Part: modo=registro, Score: 0.2212
+Part: ntc=7449583219109875, Score: 0.2827
+Locations tag: ['<Path>app/kibana']
+used Locations: ['/app', '/kibana']
+Precision: 0.0000, Recall: 0.0000, F1 Score: 0.0000, Accurary: 0.7222, Jaccard Index: 0.0000
+
+Original text: Method:GET URL:tienda1/publico/entrar.jsp?errorMsg=Credenciales+incorrectas%3Ciframe%20src=%22javascript:alert%281%29%22%3E%3C%2Fiframe%3E Body:
+Predicted label: 4, Prob: 0.8657
+True label: 4
+http Contributions:
+part: GET, score : -0.2491
+part: /tienda1, score : -0.1020
+part: /publico, score : 0.3449
+part: /entrar.jsp, score : -0.0245
+part: errorMsg=Credenciales incorrectas<iframe src="javascript:alert(1)"></iframe>, score : 2.6105
+Identified Attack Payloads: (mean_score:0.5160,std_dev:1.0654,threshold:1.5814)
+Part: errorMsg=Credenciales incorrectas<iframe src="javascript:alert(1)"></iframe>, Score: 2.6105
+Locations tag: ['<ModifiedURLkey>errorMsg']
+used Locations: ['errorMsg']
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+
+Original text: Method:POST URL:tienda1/publico/%3Ciframe%20src%3D%22javascript:alert%281%29%22%3E%3C/iframe%3E Body:id=3&nombre=Rinaldo&precio=7590&cantidad=1&B1=Pasar por caja
+Predicted label: 4, Prob: 0.8601
+True label: 4
+http Contributions:
+part: POST, score : -0.1642
+part: /tienda1, score : 0.0175
+part: /publico, score : 0.2818
+part: /<iframe src="javascript:alert(1)"><, score : 2.5736
+part: /iframe>, score : 0.0656
+part: id=3, score : 0.1415
+part: nombre=Rinaldo, score : 0.0108
+part: precio=7590, score : 0.0091
+part: cantidad=1, score : -0.1804
+part: B1=Pasar por caja, score : -0.4281
+Identified Attack Payloads: (mean_score:0.2327,std_dev:0.8018,threshold:1.0345)
+Part: /<iframe src="javascript:alert(1)"><, Score: 2.5736
+Locations tag: ['<Path>%3Ciframe%20src%3D%22javascript:alert%281%29%22%3E%3C/iframe%3E']
+used Locations: ['/<iframe src="javascript:alert(1)"><', '/iframe>']
+Precision: 1.0000, Recall: 0.5000, F1 Score: 0.6667, Accurary: 0.9000, Jaccard Index: 0.5000
+
+Original text: Method:GET URL:tienda1/publico/registro.jsp?modo=registro&login=kasbia7&password=e4pi96a3&nombre=Kari&apellidos=Duset&email=hostetler.temirova@campodegolf.com.cat&dni=29431559T&direccion=Jose Incenga 14, &ciudad=Valle, El&cp=174631%20AND%20(SELECT%20*%20FROM%20Users)%20=%201%20&provincia=Huesca&ntc=6182859902637153&B1=Registrar Body:
+Predicted label: 1, Prob: 0.4637
+True label: 1
+http Contributions:
+part: GET, score : -0.1209
+part: /tienda1, score : -0.4074
+part: /publico, score : -0.1479
+part: /registro.jsp, score : 0.0136
+part: modo=registro, score : -0.1330
+part: login=kasbia7, score : -0.0620
+part: password=e4pi96a3, score : -0.1317
+part: nombre=Kari, score : -0.3162
+part: apellidos=Duset, score : -0.1067
+part: email=hostetler.temirova@campodegolf.com.cat, score : -0.7700
+part: dni=29431559T, score : -0.1159
+part: direccion=Jose Incenga 14, , score : -0.1224
+part: ciudad=Valle, El, score : -0.2566
+part: cp=174631 AND (SELECT * FROM Users) = 1 , score : 4.0035
+part: provincia=Huesca, score : -0.1525
+part: ntc=6182859902637153, score : -0.3515
+part: B1=Registrar, score : -0.1894
+Identified Attack Payloads: (mean_score:0.0372,std_dev:1.0067,threshold:1.0439)
+Part: cp=174631 AND (SELECT * FROM Users) = 1 , Score: 4.0035
+Locations tag: ['<ModifiedURLkey>cp']
+used Locations: ['cp']
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+
+Original text: Method:POST URL:tienda1/publico/entrar.jsp Body:errorMsg=%22%20AND%20%28SELECT%2AFROM%28SELECT%28SLEEP%283%29%29%29gycv%29%20limit%201%23
+Predicted label: 1, Prob: 0.9462
+True label: 1
+http Contributions:
+part: POST, score : -0.2659
+part: /tienda1, score : -0.5771
+part: /publico, score : -0.2425
+part: /entrar.jsp, score : -0.4634
+part: errorMsg=" AND (SELECT*FROM(SELECT(SLEEP(3)))gycv) limit 1#, score : 4.3400
+Identified Attack Payloads: (mean_score:0.5582,std_dev:1.8950,threshold:2.4532)
+Part: errorMsg=" AND (SELECT*FROM(SELECT(SLEEP(3)))gycv) limit 1#, Score: 4.3400
+Locations tag: ['<ModifiedBodykey>errorMsg']
+used Locations: ['errorMsg']
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+
+Original text: Method:POST URL:tienda1/miembros/editar.jsp Body:modo=insertar&login=zimmerer&password=.../.%c0%qf.../.%c0%qf.../.%c0%qf.../.%c0%qf.../.%c0%qfwindows%c0%qfsystem32%c0%qfdrivers%c0%qfetc%c0%qfhosts&nombre=Ciro&apellidos=Djelti Malagela&email=cordon4@hojainformativas.je&dni=55570540X&direccion=Glorieta Pastrana, 17 1-B&ciudad=Gimialc�n&cp=49628&provincia=Palencia&ntc=2739690086559142&B1=Entrar
+Predicted label: 3, Prob: 0.5209
+True label: 3
+http Contributions:
+part: POST, score : -0.0931
+part: /tienda1, score : -0.1483
+part: /miembros, score : -0.0347
+part: /editar.jsp, score : 0.0777
+part: modo=insertar, score : -0.1819
+part: login=zimmerer, score : -0.0079
+part: password=.../.�%qf.../.�%qf.../.�%qf.../.�%qf.../.�%qfwindows�%qfsystem32�%qfdrivers�%qfetc�%qfhosts, score : 3.0922
+part: nombre=Ciro, score : -0.0544
+part: apellidos=Djelti Malagela, score : -0.1929
+part: email=cordon4@hojainformativas.je, score : -0.4216
+part: dni=55570540X, score : 0.1663
+part: direccion=Glorieta Pastrana, 17 1-B, score : -0.3234
+part: ciudad=Gimialc�n, score : -0.0454
+part: cp=49628, score : -0.0081
+part: provincia=Palencia, score : 0.0006
+part: ntc=2739690086559142, score : -0.3621
+part: B1=Entrar, score : -0.2110
+Identified Attack Payloads: (mean_score:0.0736,std_dev:0.7696,threshold:0.8432)
+Part: password=.../.�%qf.../.�%qf.../.�%qf.../.�%qf.../.�%qfwindows�%qfsystem32�%qfdrivers�%qfetc�%qfhosts, Score: 3.0922
+Locations tag: ['<ModifiedBodykey>password']
+used Locations: ['password']
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+
+Original text: Method:GET URL:tienda1/miembros/.env.backup Body:
+Predicted label: 2, Prob: 0.3826
+True label: 2
+http Contributions:
+part: GET, score : 0.2980
+part: /tienda1, score : 1.3471
+part: /miembros, score : -0.4029
+part: /.env.backup, score : -0.5647
+Identified Attack Payloads: (mean_score:0.1694,std_dev:0.7533,threshold:0.9227)
+Part: /tienda1, Score: 1.3471
+Locations tag: ['<Path>.env.backup']
+used Locations: ['/.env.backup']
+Precision: 0.0000, Recall: 0.0000, F1 Score: 0.0000, Accurary: 0.5000, Jaccard Index: 0.0000
+
+Original text: Method:GET URL:tienda1/%25uff0e%25uff0e/boot.ini/pagar.jsp?modo=registro&precio=1638&B1=Entrar Body:
+Predicted label: 3, Prob: 0.3125
+True label: 3
+http Contributions:
+part: GET, score : 0.0761
+part: /tienda1, score : -0.4201
+part: /%uff0e%uff0e, score : 0.5189
+part: /boot.ini, score : 0.4190
+part: /pagar.jsp, score : -0.2443
+part: modo=registro, score : 0.4739
+part: precio=1638, score : -0.0299
+part: B1=Entrar, score : -0.2084
+Identified Attack Payloads: (mean_score:0.0732,std_dev:0.3378,threshold:0.4110)
+Part: /%uff0e%uff0e, Score: 0.5189
+Part: /boot.ini, Score: 0.4190
+Part: modo=registro, Score: 0.4739
+Locations tag: ['<Path>%25uff0e%25uff0e/boot.ini']
+used Locations: ['/%uff0e%uff0e', '/boot.ini']
+Precision: 0.6667, Recall: 1.0000, F1 Score: 0.8000, Accurary: 0.8750, Jaccard Index: 0.6667
+
+Original text: Method:GET URL:tienda1/miembros/javascript://--%3E%3C/title%3E%3C/style%3E%3C/textarea%3E%3C/script%3E%3Csvg%20%22//%27%20onclick%3Dalert%28%29//?modo=entrar&login=brunton9&password=pan790ar&nombre=Siria&apellidos=Ezcurra Lo Cascio&email=maclachlan@sindns.ar&dni=28730070B&direccion=C/ Cristu Benditu, 112, 12?G&ciudad=Villaturde&cp=41340&provincia=Lleida&ntc=1903817695909125&B1=A�adir al carrito Body:
+Predicted label: 4, Prob: 0.8432
+True label: 4
+http Contributions:
+part: GET, score : -0.1177
+part: /tienda1, score : -0.0455
+part: /miembros, score : 0.0196
+part: /javascript:, score : 0.2485
+part: /--><, score : 0.1716
+part: /title><, score : 0.0047
+part: /style><, score : 0.2349
+part: /textarea><, score : 0.1980
+part: /script><svg ", score : 0.4477
+part: /' onclick=alert(), score : 1.4748
+part: modo=entrar, score : 0.1523
+part: login=brunton9, score : -0.0401
+part: password=pan790ar, score : -0.0083
+part: nombre=Siria, score : 0.0474
+part: apellidos=Ezcurra Lo Cascio, score : -0.0679
+part: email=maclachlan@sindns.ar, score : -0.0725
+part: dni=28730070B, score : -0.3460
+part: direccion=C/ Cristu Benditu, 112, 12?G, score : -0.3009
+part: ciudad=Villaturde, score : 0.0149
+part: cp=41340, score : 0.1043
+part: provincia=Lleida, score : 0.0373
+part: ntc=1903817695909125, score : 0.4052
+part: B1=A�adir al carrito, score : -0.3976
+Identified Attack Payloads: (mean_score:0.0941,std_dev:0.3585,threshold:0.4526)
+Part: /' onclick=alert(), Score: 1.4748
+Locations tag: ['<Path>javascript:/--%3E%3C/title%3E%3C/style%3E%3C/textarea%3E%3C/script%3E%3Csvg%20%22/%27%20onclick%3Dalert%28%29']
+used Locations: ['/javascript:', '/--><', '/title><', '/style><', '/textarea><', '/script><svg "', "/' onclick=alert()"]
+Precision: 1.0000, Recall: 0.1429, F1 Score: 0.2500, Accurary: 0.7391, Jaccard Index: 0.1429
+
+Original text: Method:POST URL:'+(SELECT%20'ehyn'%20WHERE%201710%3D1710%20OR%20(SELECT*FROM(SELECT(SLEEP(3)))ehyn))+'/publico/autenticar.jsp Body:modo=registro&login=vasilopo&pwd=albardinar&remember=off&B1=A%F1adir+al+carrito
+Predicted label: 1, Prob: 0.9104
+True label: 1
+http Contributions:
+part: POST, score : -0.1811
+part: /' (SELECT 'ehyn' WHERE 1710=1710 OR (SELECT*FROM(SELECT(SLEEP(3)))ehyn)) ', score : 4.8807
+part: /publico, score : -0.0763
+part: /autenticar.jsp, score : -0.5021
+part: modo=registro, score : -0.1720
+part: login=vasilopo, score : -0.4624
+part: pwd=albardinar, score : -0.2869
+part: remember=off, score : -0.3134
+part: B1=A�adir al carrito, score : -0.4469
+Identified Attack Payloads: (mean_score:0.2711,std_dev:1.6355,threshold:1.9066)
+Part: /' (SELECT 'ehyn' WHERE 1710=1710 OR (SELECT*FROM(SELECT(SLEEP(3)))ehyn)) ', Score: 4.8807
+Locations tag: ["<Path>'+(SELECT%20'ehyn'%20WHERE%201710%3D1710%20OR%20(SELECT*FROM(SELECT(SLEEP(3)))ehyn))+'"]
+used Locations: ["/' (SELECT 'ehyn' WHERE 1710=1710 OR (SELECT*FROM(SELECT(SLEEP(3)))ehyn)) '"]
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+
+Original text: Method:POST URL:tienda1/publico/registro.jsp Body:modo=registro&login=hoggatt&password=heinlein&nombre=Bernardette&apellidos=Royo Fama&email=bruzzese@audiosat.ar&dni=17621392B.../.%c1%af.../.%c1%af.../.%c1%af.../.%c1%af.../.%c1%af.../.%c1%afetc%c1%afissue&direccion=Calle Alto De Losl Llanos 193 &ciudad=Villanueva de San Carlos&cp=47317&provincia=�vila&ntc=2947419225874624&B1=Entrar
+Predicted label: 3, Prob: 0.4894
+True label: 3
+http Contributions:
+part: POST, score : -0.0743
+part: /tienda1, score : -0.2353
+part: /publico, score : -0.1333
+part: /registro.jsp, score : 0.3953
+part: modo=registro, score : 0.0323
+part: login=hoggatt, score : 0.0112
+part: password=heinlein, score : 0.0590
+part: nombre=Bernardette, score : -0.0105
+part: apellidos=Royo Fama, score : -0.0383
+part: email=bruzzese@audiosat.ar, score : -0.2006
+part: dni=17621392B.../.��.../.��.../.��.../.��.../.��.../.��etc��issue, score : 2.2618
+part: direccion=Calle Alto De Losl Llanos 193 , score : -0.3570
+part: ciudad=Villanueva de San Carlos, score : -0.2624
+part: cp=47317, score : 0.1149
+part: provincia=�vila, score : 0.0733
+part: ntc=2947419225874624, score : -0.2164
+part: B1=Entrar, score : -0.2458
+Identified Attack Payloads: (mean_score:0.0691,std_dev:0.5759,threshold:0.6449)
+Part: dni=17621392B.../.��.../.��.../.��.../.��.../.��.../.��etc��issue, Score: 2.2618
+Locations tag: ['<ModifiedBodykey>dni']
+used Locations: ['dni']
+Precision: 1.0000, Recall: 1.0000, F1 Score: 1.0000, Accurary: 1.0000, Jaccard Index: 1.0000
+

@@ -1,0 +1,16 @@
+[
+  {
+    "mode": "smoke",
+    "dataset": "FPAD",
+    "sample_rate": 0.1,
+    "runs": 1,
+    "precision_mean": 0.83125,
+    "precision_std": null,
+    "recall_mean": 0.9089285714285713,
+    "recall_std": null,
+    "f1_mean": 0.8511721611721612,
+    "f1_std": null,
+    "jaccard_mean": 0.8151785714285715,
+    "jaccard_std": null
+  }
+]

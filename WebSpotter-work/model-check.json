@@ -1,0 +1,8 @@
+{
+  "pad_id": 0,
+  "pad_embedding_max_abs": 0.0,
+  "training_seed": 0,
+  "epochs": 1,
+  "max_len": 700,
+  "n_class": 5
+}

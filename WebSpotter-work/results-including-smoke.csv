@@ -1,0 +1,2 @@
+mode,dataset,detector_seed,localization_seed,sample_rate,commit,evaluated,expected,coverage_ok,precision,recall,f1,accuracy,hamming,jaccard
+smoke,FPAD,0,888,0.1,5cdebaa9738b94bccef22c6d88092e2f142162a2,40,40,True,0.83125,0.9089285714285713,0.8511721611721612,0.9545940658872245,0.04540593411277555,0.8151785714285715

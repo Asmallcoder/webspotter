@@ -1,0 +1,42 @@
+["WebSpotter-work/.venv/bin/python", "-u", "WebSpotter-work/launch.py", "classification/run.py", "--tmp_dir", "WebSpotter-work/runs/smoke-det0-loc888/data/FPAD", "--tmp_model", "WebSpotter-work/runs/smoke-det0-loc888/models", "--dataset", "fpad", "--max_len", "700", "--seed", "0", "--num_workers", "0", "--num_epochs", "1"]
+Using max_len = 700 for dataset fpad
+cpu
+
+0it [00:00, ?it/s]
+500it [00:00, 263130.74it/s]
+
+0it [00:00, ?it/s]
+50it [00:00, 297047.03it/s]
+vocab_size: 101
+NUM_CLS: 5
+Training set stats report:
+Class 0: 100 samples
+Class 1: 100 samples
+Class 2: 100 samples
+Class 3: 100 samples
+Class 4: 100 samples
+Testing set stats report:
+Class 0: 10 samples
+Class 1: 10 samples
+Class 2: 10 samples
+Class 3: 10 samples
+Class 4: 10 samples
+textcnn args:
+	vocab_size: 101
+	emb_dim: 512
+	dropout: 0.0
+	n_class: 5
+num parameters: 1364485
+epoch: 1
+[Train] Accuracy: 0.6280, Macro F1: 0.6479, Micro F1: 0.6280, Weighted F1: 0.6479
+Train Time used: 24.71998405456543
+[Test] Accuracy: 0.6200, Macro F1: 0.6458, Micro F1: 0.6200, Weighted F1: 0.6458
+Test Time used: 0.5694870948791504
+Finished Training
+textcnn args:
+	vocab_size: 101
+	emb_dim: 512
+	dropout: 0.0
+	n_class: 5
+best result:  {'epoch': 0, 'f1': 0.6458414134884723, 'acc': 0.62, 'micro_f1': 0.62, 'weighted_f1': 0.6458414134884722}
+Model saved to:  WebSpotter-work/runs/smoke-det0-loc888/models/textcnn-700-FPAD-512-None-42.pth

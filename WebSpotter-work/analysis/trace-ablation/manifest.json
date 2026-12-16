@@ -1,0 +1,33 @@
+{
+  "scope": "local small-sample mechanism analysis, not full paper reproduction",
+  "detector_seed": 0,
+  "sampling_and_balance_seed": 888,
+  "rf_seeds": [
+    888,
+    889,
+    890
+  ],
+  "detector_training_requests": 500,
+  "detector_training_epochs": 1,
+  "annotated_requests": 50,
+  "balanced_training_msus": 126,
+  "test_requests": 40,
+  "test_msus": 427,
+  "balanced_sample_identity_sha256": "2ffac8007c4f8bc34e5c58333b66d48defa53c765623a846a282a53f5c03b5a4",
+  "test_identity_sha256": "4245345a4baf1ac9ef203bf1d93b2d17d1d25acac34a87f3bfc0587bf0589740",
+  "baseline_differences": {
+    "precision": 0.0,
+    "recall": 2.220446049250313e-16,
+    "f1": 0.0,
+    "jaccard": 0.0
+  },
+  "original_sampler_failures": [],
+  "exact_fused_feature_concatenation_verified": true,
+  "seconds": 30.83303189277649,
+  "source_commit": "5cdebaa9738b94bccef22c6d88092e2f142162a2",
+  "detector_checkpoint_sha256": "d5b17ed51c72a59eb5af3a8c67b766d2fb301e3fccde6e1afa3d171b1537ca99",
+  "source_scored_data_sha256": {
+    "WebSpotter-work/runs/smoke-det0-loc888/scores/train/train.jsonl_withscore": "13c8ad0a73dfdfcc1b0ba17b66919733a5a8a0a4778d24620209ca8c00786e98",
+    "WebSpotter-work/runs/smoke-det0-loc888/scores/test/test.jsonl_withscore": "2af528d82fba56ede7a7345b1f074db88b46b5c887110fa5c99994ade0c723f8"
+  }
+}

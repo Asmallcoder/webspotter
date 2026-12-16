@@ -1,0 +1,50 @@
+[
+  {
+    "method": "score_sort",
+    "dimensions": 10,
+    "precision_mean": 0.5994584500466853,
+    "recall_mean": 0.9285714285714285,
+    "f1_mean": 0.6197730949104788,
+    "accuracy_mean": 0.6550597267892665,
+    "hamming_mean": 0.34494027321073356,
+    "jaccard_mean": 0.5558076563958917,
+    "precision_std": 0.022149068335959015,
+    "recall_std": 0.0,
+    "f1_std": 0.012807210248170603,
+    "accuracy_std": 0.010585978235187591,
+    "hamming_std": 0.010585978235187548,
+    "jaccard_std": 0.01733785077282715
+  },
+  {
+    "method": "textemb",
+    "dimensions": 256,
+    "precision_mean": 0.7119212962962962,
+    "recall_mean": 0.9166666666666666,
+    "f1_mean": 0.7801785714285714,
+    "accuracy_mean": 0.932211515040799,
+    "hamming_mean": 0.06778848495920108,
+    "jaccard_mean": 0.7091435185185184,
+    "precision_std": 0.03437733811726565,
+    "recall_std": 0.03145764348029479,
+    "f1_std": 0.03134637915471435,
+    "accuracy_std": 0.010476500360129887,
+    "hamming_std": 0.010476500360129896,
+    "jaccard_std": 0.03649358965497021
+  },
+  {
+    "method": "score_sort_with_textemb",
+    "dimensions": 266,
+    "precision_mean": 0.813125,
+    "recall_mean": 0.9392857142857144,
+    "f1_mean": 0.8520909645909646,
+    "accuracy_mean": 0.9521104057565055,
+    "hamming_mean": 0.0478895942434945,
+    "jaccard_mean": 0.8051884920634921,
+    "precision_std": 0.017820721786729075,
+    "recall_std": 0.027490721997036845,
+    "f1_std": 0.002899770256983031,
+    "accuracy_std": 0.0027718602867672372,
+    "hamming_std": 0.00277186028676719,
+    "jaccard_std": 0.01229445277621235
+  }
+]

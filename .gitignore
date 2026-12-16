@@ -1,0 +1,15 @@
+.DS_Store
+**/.DS_Store
+**/.venv/
+.venv/
+**/__pycache__/
+*.py[cod]
+.cache/
+WebSpotter-work/cache/
+*.part
+*.tmp
+.env
+.env.*
+!.env.example
+dist/
+build/

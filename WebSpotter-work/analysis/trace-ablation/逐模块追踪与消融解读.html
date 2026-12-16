@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>WebSpotter：逐模块追踪与特征消融</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:1180px;margin:36px auto;padding:0 28px;color:#20304a;background:#fafbfe;line-height:1.8;font-size:16px}
+  h1,h2,h3{line-height:1.4;color:#132a48;scroll-margin-top:20px}h1{font-size:30px;border-bottom:3px solid #365a96;padding-bottom:18px}h2{margin-top:46px;border-bottom:1px solid #d9e2ef;padding-bottom:9px}h3{margin-top:32px}
+  a{color:#1c5ba0;overflow-wrap:anywhere}p{margin:16px 0}strong{color:#163b6b}
+  pre{background:#edf2f9;border:1px solid #dce5f1;padding:16px;overflow:auto;line-height:1.55;border-radius:7px;font-size:13px}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em}
+  table{border-collapse:collapse;width:100%;background:white;margin:20px 0;font-size:13px;table-layout:auto}th,td{border:1px solid #dce3ed;padding:9px 10px;vertical-align:top;overflow-wrap:anywhere}th{background:#eaf0f9;text-align:left;color:#183960}tbody tr:nth-child(even){background:#f7f9fc}td:nth-child(2){max-width:400px}#TOC{background:#f0f4fb;border:1px solid #dce4f2;border-radius:8px;padding:16px 24px}#TOC ul{padding-left:22px}
+  @media print{body{max-width:none;margin:0;padding:0;background:white;font-size:11px}pre{white-space:pre-wrap;overflow-wrap:anywhere}h2{break-before:auto}h1,h2,h3{break-after:avoid}table{font-size:10px}#TOC{display:none}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">WebSpotter：逐模块追踪与特征消融</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#webspotter四条请求逐模块追踪与三种特征消融"
+id="toc-webspotter四条请求逐模块追踪与三种特征消融">WebSpotter：四条请求逐模块追踪与三种特征消融</a>
+<ul>
+<li><a href="#先把两种模型两种嵌入分清"
+id="toc-先把两种模型两种嵌入分清">1. 先把两种模型、两种嵌入分清</a></li>
+<li><a href="#每一步的代码输入输出和原理"
+id="toc-每一步的代码输入输出和原理">2.
+每一步的代码、输入输出和原理</a></li>
+<li><a href="#四条请求的真实输入输出" id="toc-四条请求的真实输入输出">3.
+四条请求的真实输入输出</a></li>
+<li><a href="#三种特征设置的受控消融" id="toc-三种特征设置的受控消融">4.
+三种特征设置的受控消融</a></li>
+<li><a href="#运行与核查" id="toc-运行与核查">5. 运行与核查</a></li>
+<li><a href="#学完这轮应能回答的问题" id="toc-学完这轮应能回答的问题">6.
+学完这轮应能回答的问题</a></li>
+<li><a href="#附可直接对照的源码主体"
+id="toc-附可直接对照的源码主体">附：可直接对照的源码主体</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1
+id="webspotter四条请求逐模块追踪与三种特征消融">WebSpotter：四条请求逐模块追踪与三种特征消融</h1>
+<p>日期：2026-12-16。全部实验在本机 CPU
+运行，使用已有模型、已有归因和离线 Nomic 缓存。</p>
+<p>这份材料围绕真实输入输出说明实现。检测器仍是 500 条训练请求、1
+轮训练的小规模模型；结果用于理解机制，尚不能代替论文全量复现。四条案例根据已完成的测试结果有目的地选出，用于教学与失败分析；整体指标来自全部
+40 条带归因的攻击请求，不是只在这四条上计算。</p>
+<h2 id="先把两种模型两种嵌入分清">1. 先把两种模型、两种嵌入分清</h2>
+<p>检测器 TextCNN 接收一条请求的字符序列，输出五个类别的 logit。其
+<strong>512 维字符 embedding</strong>
+是检测器训练得到的，梯度归因也在这一空间计算。</p>
+<p>定位器 RandomForest 接收单个 MSU 的特征，输出该 MSU 是否恶意。其
+<strong>256 维文本 embedding</strong> 来自另外的预训练 Nomic
+模型，编码对象是一个字段/路径片段，和前面的字符 embedding
+不是同一套参数。</p>
+<p>主链路如下：</p>
+<pre class="text"><code>请求 method/url/body
+    → 按 HTTP 结构切分 MSU，同时将各 MSU 解码为字符
+    → 字符 ID [1,700] → 检测器 embedding [1,700,512]
+    → TextCNN logits [1,5] → 选择预测类别 c
+    → 对类别 c 的 logit 做 50 点 LayerIntegratedGradients
+    → 嵌入维归因 [1,700,512] → 字符分数 [700] → MSU 分数 [J]
+    → 每个待定位 MSU：重要性向量 [10] + Nomic 文本向量 [256]
+    → 随机森林输入 [J−1,266] → 各 MSU 的 0/1 标签</code></pre>
+<p>J 是该请求的语义单元数。上游定位代码跳过第 0 个
+MSU（请求方法），最终为它固定补
+0。真值位置标签用于训练和评价，不作为测试阶段定位特征。</p>
+<h2 id="每一步的代码输入输出和原理">2. 每一步的代码、输入输出和原理</h2>
+<h3 id="http-结构解析与字符对齐">2.1 HTTP 结构解析与字符对齐</h3>
+<p><a
+href="../../../WebSpotter-reproduction/core/preprocess/tokenize_with_alignment.py" title="源码行 156">core/preprocess/tokenize_with_alignment.py
+· get_http_level_split</a></p>
+<p><a
+href="../../../WebSpotter-reproduction/core/preprocess/tokenize_with_alignment.py" title="源码行 254">core/preprocess/tokenize_with_alignment.py
+· char_tokenizer_with_http_level_alignment</a></p>
+<p>输入是 RequestInfo 对象。FPAD 当前实际路径依次取 method、URL
+路径片段、query 的键值项和 body 的键值项；非表单 body
+会整体成为一个单元。这条路径不包含 HTTP
+header，也没有使用文件里其他未被调用的 JSON/multipart 解析函数。</p>
+<p>先按 <code>/</code>、<code>&amp;</code> 等结构划分，再对每个 MSU 调用
+<code>unquote_plus</code>：百分号编码被解码，<code>+</code>
+变成空格，无法按 UTF-8 解码的字符显示为 <code>�</code>。案例里已有的
+<code>�</code> 保留原样，不擅自修正。把每个解码单元转成字符，再按 MSU
+顺序拼接，保留每个单元的字符数。当前实现是直接拼接单元字符，没有另外插入分隔符。</p>
+<p>输出同时有扁平字符列表和
+<code>alignment=[(MSU文本, 该单元字符列表), …]</code>。因此可以通过累计长度，将后面的字符归因准确汇总回
+MSU。这里的区间指预处理后序列中的字符区间，不是原始 HTTP 字节偏移；URL
+编码会改变两者的对应关系。</p>
+<h3 id="字符-id补齐和截断">2.2 字符 ID、补齐和截断</h3>
+<p><a
+href="../../../WebSpotter-reproduction/localization/post_explain/explain.py" title="源码行 104">localization/post_explain/explain.py
+· tokens_to_padded_indices</a></p>
+<p>使用训练时保存的
+word2id，而非在测试集重新建词表。PAD=0、UNK=1；已知字符转换为其
+ID，未知字符映射到 UNK。长度不足 700 时在尾部补
+0，超过时截断。输出是整数张量 <code>[1,700]</code>。</p>
+<p>原始字符数、未知字符数、补齐/截断数、前 20 个字符与
+ID，均在后面的四条案例中给出。截断后的内容即使仍有原始位置标签，也不能再影响检测器。</p>
+<h3 id="检测器前向计算">2.3 检测器前向计算</h3>
+<p><a
+href="../../../WebSpotter-reproduction/model/cnn/textcnn.py" title="源码行 10">model/cnn/textcnn.py
+· TextCNN</a></p>
+<p>输入 ID 先查表得到 <code>[1,700,512]</code>。四组卷积核覆盖 3/4/5/6
+个字符，每组 128 个卷积核；卷积后长度分别为
+698/697/696/695。各组沿序列做最大池化，得到四个 128 维向量，拼接成 512
+维，再经 fc1 得到 256 维，fc2 得到 5 个 logit。</p>
+<p>本次权重对应 dropout=0。源码中卷积后和 fc1 后没有额外
+ReLU；讲解和数值重建均遵照实际实现。另用同一组层从 embedding
+直接前向，验证结果与原始 <code>net(input_ids)</code> 一致。</p>
+<p>argmax 决定预测类别；softmax 只用于展示类别分数。后续 IG 解释的目标是
+<strong>预测类别对应的 logit</strong>，不是 softmax
+概率，也不是直接强制使用真实攻击类别。</p>
+<h3 id="embedding-归因实际积分了什么">2.4 embedding
+归因：实际积分了什么</h3>
+<p><a
+href="../../../WebSpotter-reproduction/localization/post_explain/explain.py" title="源码行 14">localization/post_explain/explain.py
+· initialize_explanation_method</a></p>
+<p><a
+href="../../../WebSpotter-reproduction/localization/post_explain/explain.py" title="源码行 181">localization/post_explain/explain.py
+· perform_explanation</a></p>
+<p>上游调用的关键部分为：</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>lig <span class="op">=</span> LayerIntegratedGradients(net, net.embedding, multiply_by_inputs<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>outputs <span class="op">=</span> net(input_data)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>pred_label <span class="op">=</span> outputs.argmax(dim<span class="op">=</span><span class="dv">1</span>).item()</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>attributions <span class="op">=</span> lig.attribute(input_data, target<span class="op">=</span>pred_label, n_steps<span class="op">=</span><span class="dv">50</span>)</span></code></pre></div>
+<p>未显式传 baseline 时，输入基线为全 0 ID。本次模型 PAD=0 且 PAD
+embedding 全为零，因此其 embedding 基线 E₀ 为零。固定目标类别 c 后，沿
+<code>E(α)=E₀+α(E−E₀)</code> 计算梯度。这里每个插值点不是合法的新 HTTP
+请求，而是模型连续 embedding 空间中的中间状态。</p>
+<pre class="text"><code>平均梯度 Ḡ[t,d] ≈ Σq wq · ∂fc(E₀+αq(E−E₀))/∂E[t,d]
+嵌入归因 A[t,d] = (E[t,d]−E₀[t,d]) · Ḡ[t,d]</code></pre>
+<p><strong>实际 Captum 默认是 50 点 Gauss–Legendre
+求积</strong>，节点和权重不等于简单的均匀 k/50 平均。本次导出了全部
+αq、wq 以及一个具体坐标的 50 个梯度，并独立按上述公式重建 A，再与 Captum
+输出逐项核对。</p>
+<p>正归因表示该坐标提高目标类别
+logit，负归因表示降低它。它们描述检测器的决策贡献，不直接等于字段恶意概率。若检测类别有误，IG
+忠实解释的是这个误判类别；案例 2、3 正好展示这一问题。</p>
+<p>完整性检查比较 <code>ΣA</code> 与
+<code>fc(E)−fc(E₀)</code>。差值反映数值积分误差；它接近零说明数值链路一致，不能单凭这一点证明解释具有攻击因果意义。</p>
+<h3 id="从-512-维归因回到字符再回到-msu">2.5 从 512
+维归因回到字符、再回到 MSU</h3>
+<p><a
+href="../../../WebSpotter-reproduction/localization/post_explain/explain.py" title="源码行 155">localization/post_explain/explain.py
+· calculate_token_importances</a></p>
+<p><a
+href="../../../WebSpotter-reproduction/localization/post_explain/explain.py" title="源码行 130">localization/post_explain/explain.py
+· aggregate_token_importance</a></p>
+<p>默认 <code>abs_dot</code> 分支实际代码为
+<code>char_attributions.sum().item()</code>。A 已包含 embedding
+乘平均梯度，因此先对 512 个嵌入维求和，得到每个字符的分数，再按
+alignment 对该单元的字符分数求和：</p>
+<pre class="text"><code>字符分数 s[t] = Σd A[t,d]
+MSU 分数 S[j] = Σt属于该MSU s[t]</code></pre>
+<p>这条分支没有取绝对值，也不能再乘一次 embedding。MSU
+求和允许正负贡献抵消。四条案例都重新计算了这些分数，与上一次保存的归因文件逐项比较。</p>
+<h3 id="两类定位特征如何构造">2.6 两类定位特征如何构造</h3>
+<p><a
+href="../../../WebSpotter-reproduction/localization/binary_based/binary_feature.py" title="源码行 6">localization/binary_based/binary_feature.py
+· get_binary_sample</a></p>
+<p><a
+href="../../../WebSpotter-reproduction/localization/binary_based/local_embedding.py" title="源码行 22">localization/binary_based/local_embedding.py
+· predict_batch</a></p>
+<p>对目标 MSU j，10 维重要性特征的第 0 维是
+S[j]，其余是删除目标后、按带符号分数从大到小排序的前 9
+个兄弟单元分数；不足 9 个时补
+0。兄弟单元中可以包含请求方法，即使方法自身不参与定位预测。排序依据是原始分数，不是绝对值，也不是字段在请求中的位置。</p>
+<p>文本分支输入是 <code>classification:</code> 加目标 MSU
+解码文本。Nomic 产生文本表示，随后按原代码做 layer_norm、截取前 256 维并
+L2
+归一化。因此只有目标单元进入文本编码器；请求内其他单元的线索主要通过重要性向量传入。</p>
+<p>三种设置分别是 <code>score_sort</code>（10
+维）、<code>textemb</code>（256
+维）、<code>score_sort_with_textemb</code>（前两者直接拼接，266
+维）。本次对训练和测试矩阵都验证了融合的前 10 列、后 256
+列分别与两个单独设置完全相等。</p>
+<h3 id="随机森林定位与评价">2.7 随机森林定位与评价</h3>
+<p><a
+href="../../../WebSpotter-reproduction/localization/binary_based/binary_model.py" title="源码行 92">localization/binary_based/binary_model.py
+· predict_request_with_tokeninfo</a></p>
+<p><a
+href="../../../WebSpotter-reproduction/localization/binary_based/binary_utils.py" title="源码行 4">localization/binary_based/binary_utils.py
+· analyze_location_accuracy</a></p>
+<p>每个待定位 MSU 作为一条样本。随机森林输出 0/1；表中的 RF 分数来自
+<code>predict_proba</code>，是森林叶节点类别估计的汇总，不应当作校准后的安全风险概率。方法单元固定补
+0。</p>
+<p>位置真值通过数据集 location 标签与解析后的 MSU 匹配。例如
+<code>&lt;ModifiedURLkey&gt;ciudad</code> 对应 ciudad
+参数，<code>&lt;Path&gt;…</code>
+会进一步按路径片段匹配。位置标签没有被拼入定位器输入。</p>
+<p>评价遵循原版：先对每条请求的 MSU 标签计算
+Precision/Recall/F1/Jaccard，再对 40
+条攻击请求取平均。正常请求没有原版归因文件，未进入这里的定位指标。不能将该
+F1 当作检测器分类 F1，或当作整套系统的端到端指标。</p>
+<h2 id="四条请求的真实输入输出">3. 四条请求的真实输入输出</h2>
+<p>下面的请求索引从 0 开始，指固定的 50
+条小样本测试集。案例选择发生在整体评价之后，目的在于展示不同机制。完整字符
+ID、embedding、平均梯度、归因及 266 维特征存入每条案例的
+tensors.npz；trace.json 保存所有 MSU、50 点积分坐标和预测结果。</p>
+<h3 id="案例-1请求-0-检测类别正确且融合定位完全正确">案例 1：请求 0 —
+检测类别正确且融合定位完全正确</h3>
+<p><a
+href="case-1-request-0/trace.json">完整
+trace.json</a> · <a
+href="case-1-request-0/tensors.npz">完整张量
+tensors.npz</a></p>
+<p>原始数据字段（来自数据集，并未执行请求）：</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;method&quot;</span><span class="fu">:</span> <span class="st">&quot;GET&quot;</span><span class="fu">,</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;tienda1/miembros/editar.jsp?modo=registro&amp;login=joudrey&amp;password=m3rodeador&amp;nombre=Geraldina&amp;apellidos=Arosemena&amp;email=starr-fjelmose@cdgranadabaila.travel&amp;dni=91350622G&amp;direccion=C/ Virgen De Codes 171 7?G&amp;ciudad=TirapuUNION%20ALL%20SELECT%20&#39;INJ&#39;%7C%7C&#39;ECT&#39;%7C%7C&#39;XXX&#39;,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18--&amp;cp=08650&amp;provincia=C�diz&amp;ntc=4291273223594568&amp;B1=Registrar&quot;</span><span class="fu">,</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;body&quot;</span><span class="fu">:</span> <span class="st">&quot;&quot;</span><span class="fu">,</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;location&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;&lt;ModifiedURLkey&gt;ciudad&quot;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>阶段</th>
+<th>本条请求的实际输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字符处理</td>
+<td>351 个字符；补齐 349，截断 0，UNK 0</td>
+</tr>
+<tr>
+<td>前20字符</td>
+<td>["G", "E", "T", "/", "t", "i", "e", "n", "d", "a", "1", "/", "m",
+"i", "e", "m", "b", "r", "o", "s"]</td>
+</tr>
+<tr>
+<td>对应ID</td>
+<td>[51, 34, 33, 17, 12, 3, 5, 7, 9, 2, 15, 17, 18, 3, 5, 18, 22, 4, 6,
+11]</td>
+</tr>
+<tr>
+<td>张量形状</td>
+<td>{'ids': [1, 700], 'embedding': [1, 700, 512], 'convs': [[1, 128,
+698], [1, 128, 697], [1, 128, 696], [1, 128, 695]], 'pooled': [1, 512],
+'fc1': [1, 256], 'logits': [1, 5], 'interpolation_path': [50, 700, 512],
+'attribution': [1, 700, 512]}</td>
+</tr>
+<tr>
+<td>检测器logits</td>
+<td>[-0.847853, 0.562155, -2.704719, -0.349035, 0.529997]</td>
+</tr>
+<tr>
+<td>softmax展示值</td>
+<td>[0.092036, 0.376979, 0.014372, 0.151563, 0.365049]</td>
+</tr>
+<tr>
+<td>类别</td>
+<td>真值 1，预测 1，IG目标 1</td>
+</tr>
+<tr>
+<td>归因总和</td>
+<td>ΣA=0.527636707；目标logit变化=0.527638257</td>
+</tr>
+<tr>
+<td>完整性残差</td>
+<td>-1.55e-06</td>
+</tr>
+<tr>
+<td>独立重建误差</td>
+<td>最大坐标误差 0；与已有MSU分数最大误差 0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一个坐标的实际归因计算</strong>：字符位置 218 为 “O”，位于
+MSU 12；取 embedding 第 409 维：</p>
+<pre class="text"><code>E = -2.340131998
+Ḡ = -0.003869519
+A = E × Ḡ = 0.009055185</code></pre>
+<table>
+<thead>
+<tr>
+<th>积分节点序号</th>
+<th>α</th>
+<th>权重w</th>
+<th>该坐标梯度</th>
+<th>目标logit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.000567</td>
+<td>0.001454</td>
+<td>-0.003869519</td>
+<td>0.034816</td>
+</tr>
+<tr>
+<td>24</td>
+<td>0.484451</td>
+<td>0.031088</td>
+<td>-0.003869519</td>
+<td>0.290132</td>
+</tr>
+<tr>
+<td>49</td>
+<td>0.999433</td>
+<td>0.001454</td>
+<td>-0.003869519</td>
+<td>0.561855</td>
+</tr>
+</tbody>
+</table>
+<p>上述只展示第 0、24、49 个节点；Ḡ 使用了全部 50
+个节点及其权重。字符分数还需要将该字符所有 512 个坐标相加，MSU
+分数再将其全部字符分数相加。</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>MSU</th>
+<th>文本</th>
+<th>字符区间[start,end)</th>
+<th>真值</th>
+<th>归因分数</th>
+<th>仅重要性</th>
+<th>仅文本</th>
+<th>融合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>GET</td>
+<td>[0,3)</td>
+<td>0</td>
+<td>-0.115093</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>/tienda1</td>
+<td>[3,11)</td>
+<td>0</td>
+<td>-0.315315</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>/miembros</td>
+<td>[11,20)</td>
+<td>0</td>
+<td>-0.186521</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>/editar.jsp</td>
+<td>[20,31)</td>
+<td>0</td>
+<td>-0.113991</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>modo=registro</td>
+<td>[31,44)</td>
+<td>0</td>
+<td>-0.043091</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>login=joudrey</td>
+<td>[44,57)</td>
+<td>0</td>
+<td>-0.148450</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>password=m3rodeador</td>
+<td>[57,76)</td>
+<td>0</td>
+<td>-0.166667</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>nombre=Geraldina</td>
+<td>[76,92)</td>
+<td>0</td>
+<td>-0.225639</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>apellidos=Arosemena</td>
+<td>[92,111)</td>
+<td>0</td>
+<td>-0.106989</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>9</td>
+<td>email=starr-fjelmose@cdgranadabaila.travel</td>
+<td>[111,153)</td>
+<td>0</td>
+<td>-0.465145</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>10</td>
+<td>dni=91350622G</td>
+<td>[153,166)</td>
+<td>0</td>
+<td>-0.110153</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>11</td>
+<td>direccion=C/ Virgen De Codes 171 7?G</td>
+<td>[166,202)</td>
+<td>0</td>
+<td>-0.043262</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>12</td>
+<td>ciudad=TirapuUNION ALL SELECT
+'INJ'||'ECT'||'XXX',2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18–</td>
+<td>[202,296)</td>
+<td>1</td>
+<td>3.430311</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>13</td>
+<td>cp=08650</td>
+<td>[296,304)</td>
+<td>0</td>
+<td>-0.225253</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>14</td>
+<td>provincia=C�diz</td>
+<td>[304,319)</td>
+<td>0</td>
+<td>-0.240273</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>15</td>
+<td>ntc=4291273223594568</td>
+<td>[319,339)</td>
+<td>0</td>
+<td>-0.212635</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>16</td>
+<td>B1=Registrar</td>
+<td>[339,351)</td>
+<td>0</td>
+<td>-0.184198</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>以真值恶意 MSU 12 为例，它的 10 维特征为：</p>
+<pre class="text"><code>[3.430311, -0.043091, -0.043262, -0.106989, -0.110153, -0.113991, -0.115093, -0.148450, -0.166667, -0.184198]</code></pre>
+<p>第 0 维对应自身，其后非补零部分对应兄弟 MSU 索引 [4, 11, 8, 10, 3, 0,
+5, 6, 16]。同一字段的文本向量前 8 维为
+<code>[-0.021433, -0.030643, -0.315359, -0.040416, 0.077033, -0.132353, -0.047572, 0.020071]</code>，完整
+256 维向量范数为 1.000000。两者拼接构成该字段的 266 维输入。</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+<th>Jaccard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅重要性</td>
+<td>1.000000</td>
+<td>1.000000</td>
+<td>1.000000</td>
+<td>1.000000</td>
+</tr>
+<tr>
+<td>仅文本</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>0.000000</td>
+</tr>
+<tr>
+<td>融合</td>
+<td>1.000000</td>
+<td>1.000000</td>
+<td>1.000000</td>
+<td>1.000000</td>
+</tr>
+</tbody>
+</table>
+<p><strong>怎样理解这条结果</strong>：ciudad
+是唯一真值恶意字段，归因显著为正。仅文本在本例漏掉 ciudad，还误报
+password、email、B1；融合正确定位
+ciudad。说明本轮检测器给出的归因线索可以补充小样本文本定位器。</p>
+<h3 id="案例-2请求-4-融合改善仅重要性特征的定位结果仍可能保留误报">案例
+2：请求 4 — 融合改善仅重要性特征的定位结果，仍可能保留误报</h3>
+<p><a
+href="case-2-request-4/trace.json">完整
+trace.json</a> · <a
+href="case-2-request-4/tensors.npz">完整张量
+tensors.npz</a></p>
+<p>原始数据字段（来自数据集，并未执行请求）：</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;method&quot;</span><span class="fu">:</span> <span class="st">&quot;GET&quot;</span><span class="fu">,</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;tienda1/publico/registro.jsp.jhtml?modo=insertar&amp;login=joyann&amp;password=mAN036A9&amp;nombre=Mauricio&amp;apellidos=Ruano+Barril&amp;email=gribbon%40engibraltar.to&amp;dni=22085830B&amp;direccion=Calle+Catoute+13%2C+&amp;ciudad=Salvale%F3n&amp;cp=22728&amp;provincia=Castell%F3n&amp;ntc=5562206225092204&amp;B1=Registrar&quot;</span><span class="fu">,</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;body&quot;</span><span class="fu">:</span> <span class="st">&quot;&quot;</span><span class="fu">,</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">,</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;location&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;&lt;Path&gt;registro.jsp.jhtml&quot;</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>阶段</th>
+<th>本条请求的实际输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字符处理</td>
+<td>261 个字符；补齐 439，截断 0，UNK 0</td>
+</tr>
+<tr>
+<td>前20字符</td>
+<td>["G", "E", "T", "/", "t", "i", "e", "n", "d", "a", "1", "/", "p",
+"u", "b", "l", "i", "c", "o", "/"]</td>
+</tr>
+<tr>
+<td>对应ID</td>
+<td>[51, 34, 33, 17, 12, 3, 5, 7, 9, 2, 15, 17, 14, 19, 22, 13, 3, 10,
+6, 17]</td>
+</tr>
+<tr>
+<td>张量形状</td>
+<td>{'ids': [1, 700], 'embedding': [1, 700, 512], 'convs': [[1, 128,
+698], [1, 128, 697], [1, 128, 696], [1, 128, 695]], 'pooled': [1, 512],
+'fc1': [1, 256], 'logits': [1, 5], 'interpolation_path': [50, 700, 512],
+'attribution': [1, 700, 512]}</td>
+</tr>
+<tr>
+<td>检测器logits</td>
+<td>[-0.060491, -1.848582, -1.188216, 0.465779, 0.932910]</td>
+</tr>
+<tr>
+<td>softmax展示值</td>
+<td>[0.169951, 0.028429, 0.055025, 0.287660, 0.458935]</td>
+</tr>
+<tr>
+<td>类别</td>
+<td>真值 2，预测 4，IG目标 4</td>
+</tr>
+<tr>
+<td>归因总和</td>
+<td>ΣA=0.916085720；目标logit变化=0.916084945</td>
+</tr>
+<tr>
+<td>完整性残差</td>
+<td>7.75e-07</td>
+</tr>
+<tr>
+<td>独立重建误差</td>
+<td>最大坐标误差 0；与已有MSU分数最大误差 0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一个坐标的实际归因计算</strong>：字符位置 35 为 “t”，位于 MSU
+3；取 embedding 第 318 维：</p>
+<pre class="text"><code>E = -2.388006926
+Ḡ = -0.003459656
+A = E × Ḡ = 0.008261682</code></pre>
+<table>
+<thead>
+<tr>
+<th>积分节点序号</th>
+<th>α</th>
+<th>权重w</th>
+<th>该坐标梯度</th>
+<th>目标logit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.000567</td>
+<td>0.001454</td>
+<td>-0.003459656</td>
+<td>0.017344</td>
+</tr>
+<tr>
+<td>24</td>
+<td>0.484451</td>
+<td>0.031088</td>
+<td>-0.003459656</td>
+<td>0.460623</td>
+</tr>
+<tr>
+<td>49</td>
+<td>0.999433</td>
+<td>0.001454</td>
+<td>-0.003459656</td>
+<td>0.932392</td>
+</tr>
+</tbody>
+</table>
+<p>上述只展示第 0、24、49 个节点；Ḡ 使用了全部 50
+个节点及其权重。字符分数还需要将该字符所有 512 个坐标相加，MSU
+分数再将其全部字符分数相加。</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>MSU</th>
+<th>文本</th>
+<th>字符区间[start,end)</th>
+<th>真值</th>
+<th>归因分数</th>
+<th>仅重要性</th>
+<th>仅文本</th>
+<th>融合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>GET</td>
+<td>[0,3)</td>
+<td>0</td>
+<td>-0.115661</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>/tienda1</td>
+<td>[3,11)</td>
+<td>0</td>
+<td>0.034733</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>/publico</td>
+<td>[11,19)</td>
+<td>0</td>
+<td>0.354363</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>/registro.jsp.jhtml</td>
+<td>[19,38)</td>
+<td>1</td>
+<td>0.303906</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>modo=insertar</td>
+<td>[38,51)</td>
+<td>0</td>
+<td>0.075343</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>login=joyann</td>
+<td>[51,63)</td>
+<td>0</td>
+<td>0.054822</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>password=mAN036A9</td>
+<td>[63,80)</td>
+<td>0</td>
+<td>-0.228407</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>nombre=Mauricio</td>
+<td>[80,95)</td>
+<td>0</td>
+<td>-0.029923</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>apellidos=Ruano Barril</td>
+<td>[95,117)</td>
+<td>0</td>
+<td>0.063012</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>9</td>
+<td>email=gribbon@engibraltar.to</td>
+<td>[117,145)</td>
+<td>0</td>
+<td>0.399987</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>10</td>
+<td>dni=22085830B</td>
+<td>[145,158)</td>
+<td>0</td>
+<td>-0.059405</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>11</td>
+<td>direccion=Calle Catoute 13,</td>
+<td>[158,186)</td>
+<td>0</td>
+<td>-0.058866</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>12</td>
+<td>ciudad=Salvale�n</td>
+<td>[186,202)</td>
+<td>0</td>
+<td>0.110647</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>13</td>
+<td>cp=22728</td>
+<td>[202,210)</td>
+<td>0</td>
+<td>0.036012</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>14</td>
+<td>provincia=Castell�n</td>
+<td>[210,229)</td>
+<td>0</td>
+<td>0.207170</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>15</td>
+<td>ntc=5562206225092204</td>
+<td>[229,249)</td>
+<td>0</td>
+<td>0.005088</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>16</td>
+<td>B1=Registrar</td>
+<td>[249,261)</td>
+<td>0</td>
+<td>-0.236734</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>以真值恶意 MSU 3 为例，它的 10 维特征为：</p>
+<pre class="text"><code>[0.303906, 0.399987, 0.354363, 0.207170, 0.110647, 0.075343, 0.063012, 0.054822, 0.036012, 0.034733]</code></pre>
+<p>第 0 维对应自身，其后非补零部分对应兄弟 MSU 索引 [9, 2, 14, 12, 4, 8,
+5, 13, 1]。同一字段的文本向量前 8 维为
+<code>[-0.044542, 0.006718, -0.311034, -0.077038, 0.041090, -0.103257, -0.045148, 0.056621]</code>，完整
+256 维向量范数为 1.000000。两者拼接构成该字段的 266 维输入。</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+<th>Jaccard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅重要性</td>
+<td>0.066667</td>
+<td>1.000000</td>
+<td>0.125000</td>
+<td>0.066667</td>
+</tr>
+<tr>
+<td>仅文本</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>0.000000</td>
+</tr>
+<tr>
+<td>融合</td>
+<td>0.333333</td>
+<td>1.000000</td>
+<td>0.500000</td>
+<td>0.333333</td>
+</tr>
+</tbody>
+</table>
+<p><strong>怎样理解这条结果</strong>：真实攻击类别为 2，检测器预测为
+4，所以这里解释的是类别 4 的 logit。仅重要性把 15
+个非方法单元判为恶意；融合减少了大量误报，并找到了真实路径单元，但仍误报
+email 与 B1，F1 只有 0.5。不能把“融合改善”写成“完全修正”。</p>
+<h3 id="案例-3请求-19-融合仍然失败或不完整的案例">案例 3：请求 19 —
+融合仍然失败或不完整的案例</h3>
+<p><a
+href="case-3-request-19/trace.json">完整
+trace.json</a> · <a
+href="case-3-request-19/tensors.npz">完整张量
+tensors.npz</a></p>
+<p>原始数据字段（来自数据集，并未执行请求）：</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;method&quot;</span><span class="fu">:</span> <span class="st">&quot;GET&quot;</span><span class="fu">,</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;tienda1/publico/registro.jsp?modo=insertar&amp;login=paton&amp;password=H8m4es7O&amp;nombre=Ian&amp;apellidos=Juanals Fenollar&amp;email=kussauer_brereton@showcarsmadrid.com.kp&amp;dni=26015420M&amp;direccion=c%3A%2Finetpub%2Fwwwroot%2Findex.asp&amp;ciudad=Cru�lles, Monells i Sant Sadurn� de l&#39;Heura&amp;cp=12460&amp;provincia=Alicante&amp;ntc=6481855129498664&amp;B1=Pasar por caja&quot;</span><span class="fu">,</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;body&quot;</span><span class="fu">:</span> <span class="st">&quot;&quot;</span><span class="fu">,</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="dv">3</span><span class="fu">,</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;location&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;&lt;ModifiedURLkey&gt;direccion&quot;</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>阶段</th>
+<th>本条请求的实际输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字符处理</td>
+<td>318 个字符；补齐 382，截断 0，UNK 0</td>
+</tr>
+<tr>
+<td>前20字符</td>
+<td>["G", "E", "T", "/", "t", "i", "e", "n", "d", "a", "1", "/", "p",
+"u", "b", "l", "i", "c", "o", "/"]</td>
+</tr>
+<tr>
+<td>对应ID</td>
+<td>[51, 34, 33, 17, 12, 3, 5, 7, 9, 2, 15, 17, 14, 19, 22, 13, 3, 10,
+6, 17]</td>
+</tr>
+<tr>
+<td>张量形状</td>
+<td>{'ids': [1, 700], 'embedding': [1, 700, 512], 'convs': [[1, 128,
+698], [1, 128, 697], [1, 128, 696], [1, 128, 695]], 'pooled': [1, 512],
+'fc1': [1, 256], 'logits': [1, 5], 'interpolation_path': [50, 700, 512],
+'attribution': [1, 700, 512]}</td>
+</tr>
+<tr>
+<td>检测器logits</td>
+<td>[0.037584, -1.831161, -1.241670, 0.509334, 1.144924]</td>
+</tr>
+<tr>
+<td>softmax展示值</td>
+<td>[0.164971, 0.025458, 0.045902, 0.264416, 0.499253]</td>
+</tr>
+<tr>
+<td>类别</td>
+<td>真值 3，预测 4，IG目标 4</td>
+</tr>
+<tr>
+<td>归因总和</td>
+<td>ΣA=1.128099561；目标logit变化=1.128099680</td>
+</tr>
+<tr>
+<td>完整性残差</td>
+<td>-1.19e-07</td>
+</tr>
+<tr>
+<td>独立重建误差</td>
+<td>最大坐标误差 0；与已有MSU分数最大误差 0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一个坐标的实际归因计算</strong>：字符位置 201 为 “.”，位于
+MSU 11；取 embedding 第 436 维：</p>
+<pre class="text"><code>E = -2.403980494
+Ḡ = 0.001657663
+A = E × Ḡ = -0.003984989</code></pre>
+<table>
+<thead>
+<tr>
+<th>积分节点序号</th>
+<th>α</th>
+<th>权重w</th>
+<th>该坐标梯度</th>
+<th>目标logit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.000567</td>
+<td>0.001454</td>
+<td>0.001657663</td>
+<td>0.017464</td>
+</tr>
+<tr>
+<td>24</td>
+<td>0.484451</td>
+<td>0.031088</td>
+<td>0.001657663</td>
+<td>0.563334</td>
+</tr>
+<tr>
+<td>49</td>
+<td>0.999433</td>
+<td>0.001454</td>
+<td>0.001657663</td>
+<td>1.144285</td>
+</tr>
+</tbody>
+</table>
+<p>上述只展示第 0、24、49 个节点；Ḡ 使用了全部 50
+个节点及其权重。字符分数还需要将该字符所有 512 个坐标相加，MSU
+分数再将其全部字符分数相加。</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>MSU</th>
+<th>文本</th>
+<th>字符区间[start,end)</th>
+<th>真值</th>
+<th>归因分数</th>
+<th>仅重要性</th>
+<th>仅文本</th>
+<th>融合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>GET</td>
+<td>[0,3)</td>
+<td>0</td>
+<td>-0.128986</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>/tienda1</td>
+<td>[3,11)</td>
+<td>0</td>
+<td>0.038628</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>/publico</td>
+<td>[11,19)</td>
+<td>0</td>
+<td>0.270683</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>/registro.jsp</td>
+<td>[19,32)</td>
+<td>0</td>
+<td>0.196395</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>modo=insertar</td>
+<td>[32,45)</td>
+<td>0</td>
+<td>0.157897</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>login=paton</td>
+<td>[45,56)</td>
+<td>0</td>
+<td>-0.061749</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>password=H8m4es7O</td>
+<td>[56,73)</td>
+<td>0</td>
+<td>0.001771</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>nombre=Ian</td>
+<td>[73,83)</td>
+<td>0</td>
+<td>-0.029930</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>apellidos=Juanals Fenollar</td>
+<td>[83,109)</td>
+<td>0</td>
+<td>0.253228</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>9</td>
+<td>email=kussauer_brereton@showcarsmadrid.com.kp</td>
+<td>[109,154)</td>
+<td>0</td>
+<td>0.129526</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>10</td>
+<td>dni=26015420M</td>
+<td>[154,167)</td>
+<td>0</td>
+<td>-0.016891</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>11</td>
+<td>direccion=c:/inetpub/wwwroot/index.asp</td>
+<td>[167,205)</td>
+<td>1</td>
+<td>-0.101000</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>12</td>
+<td>ciudad=Cru�lles, Monells i Sant Sadurn� de l'Heura</td>
+<td>[205,255)</td>
+<td>0</td>
+<td>0.111139</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>13</td>
+<td>cp=12460</td>
+<td>[255,263)</td>
+<td>0</td>
+<td>0.057065</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>14</td>
+<td>provincia=Alicante</td>
+<td>[263,281)</td>
+<td>0</td>
+<td>0.071709</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>15</td>
+<td>ntc=6481855129498664</td>
+<td>[281,301)</td>
+<td>0</td>
+<td>0.323886</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>16</td>
+<td>B1=Pasar por caja</td>
+<td>[301,318)</td>
+<td>0</td>
+<td>-0.145272</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>以真值恶意 MSU 11 为例，它的 10 维特征为：</p>
+<pre class="text"><code>[-0.101000, 0.323886, 0.270683, 0.253228, 0.196395, 0.157897, 0.129526, 0.111139, 0.071709, 0.057065]</code></pre>
+<p>第 0 维对应自身，其后非补零部分对应兄弟 MSU 索引 [15, 2, 8, 3, 4, 9,
+12, 14, 13]。同一字段的文本向量前 8 维为
+<code>[0.035774, 0.015032, -0.347980, -0.090346, 0.078839, -0.044299, 0.010611, 0.012133]</code>，完整
+256 维向量范数为 1.000000。两者拼接构成该字段的 266 维输入。</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+<th>Jaccard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅重要性</td>
+<td>0.062500</td>
+<td>1.000000</td>
+<td>0.117647</td>
+<td>0.062500</td>
+</tr>
+<tr>
+<td>仅文本</td>
+<td>1.000000</td>
+<td>1.000000</td>
+<td>1.000000</td>
+<td>1.000000</td>
+</tr>
+<tr>
+<td>融合</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>0.000000</td>
+</tr>
+</tbody>
+</table>
+<p><strong>怎样理解这条结果</strong>：真实类别 3 被预测成 4；真实恶意
+direccion 字段的归因为负。仅文本正确定位了该字段，融合却漏报 direccion
+并误报 email，F1=0。这是融合在单例上反而变差的直接证据；40
+条上的平均提升不保证逐条提升。是否主要由类别误判导致，需要额外更换归因目标的对照才能判定，本轮不作因果断言。</p>
+<h3 id="案例-4请求-16-多个恶意语义单元的案例">案例 4：请求 16 —
+多个恶意语义单元的案例</h3>
+<p><a
+href="case-4-request-16/trace.json">完整
+trace.json</a> · <a
+href="case-4-request-16/tensors.npz">完整张量
+tensors.npz</a></p>
+<p>原始数据字段（来自数据集，并未执行请求）：</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;method&quot;</span><span class="fu">:</span> <span class="st">&quot;POST&quot;</span><span class="fu">,</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;tienda1/%60-alert%281%29%22%3E%27onload%3D%22%60%3Csvg/1%3D%27/pagar.jsp&quot;</span><span class="fu">,</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;body&quot;</span><span class="fu">:</span> <span class="st">&quot;modo=entrar&amp;precio=8569&amp;B1=Confirmar&quot;</span><span class="fu">,</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="dv">4</span><span class="fu">,</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;location&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;&lt;Path&gt;%60-alert%281%29%22%3E%27onload%3D%22%60%3Csvg/1%3D%27&quot;</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>阶段</th>
+<th>本条请求的实际输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字符处理</td>
+<td>87 个字符；补齐 613，截断 0，UNK 0</td>
+</tr>
+<tr>
+<td>前20字符</td>
+<td>["P", "O", "S", "T", "/", "t", "i", "e", "n", "d", "a", "1", "/",
+"`", "-", "a", "l", "e", "r", "t"]</td>
+</tr>
+<tr>
+<td>对应ID</td>
+<td>[41, 45, 39, 33, 17, 12, 3, 5, 7, 9, 2, 15, 17, 91, 58, 2, 13, 5, 4,
+12]</td>
+</tr>
+<tr>
+<td>张量形状</td>
+<td>{'ids': [1, 700], 'embedding': [1, 700, 512], 'convs': [[1, 128,
+698], [1, 128, 697], [1, 128, 696], [1, 128, 695]], 'pooled': [1, 512],
+'fc1': [1, 256], 'logits': [1, 5], 'interpolation_path': [50, 700, 512],
+'attribution': [1, 700, 512]}</td>
+</tr>
+<tr>
+<td>检测器logits</td>
+<td>[-0.254434, -1.250138, -1.184769, -0.932219, 1.861052]</td>
+</tr>
+<tr>
+<td>softmax展示值</td>
+<td>[0.094650, 0.034970, 0.037332, 0.048058, 0.784991]</td>
+</tr>
+<tr>
+<td>类别</td>
+<td>真值 4，预测 4，IG目标 4</td>
+</tr>
+<tr>
+<td>归因总和</td>
+<td>ΣA=1.844227076；目标logit变化=1.844226837</td>
+</tr>
+<tr>
+<td>完整性残差</td>
+<td>2.38e-07</td>
+</tr>
+<tr>
+<td>独立重建误差</td>
+<td>最大坐标误差 0；与已有MSU分数最大误差 0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一个坐标的实际归因计算</strong>：字符位置 22 为 “)”，位于 MSU
+2；取 embedding 第 367 维：</p>
+<pre class="text"><code>E = 3.336536407
+Ḡ = 0.004461516
+A = E × Ḡ = 0.014886011</code></pre>
+<table>
+<thead>
+<tr>
+<th>积分节点序号</th>
+<th>α</th>
+<th>权重w</th>
+<th>该坐标梯度</th>
+<th>目标logit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.000567</td>
+<td>0.001454</td>
+<td>0.004461516</td>
+<td>0.017870</td>
+</tr>
+<tr>
+<td>24</td>
+<td>0.484451</td>
+<td>0.031088</td>
+<td>0.004461516</td>
+<td>0.910262</td>
+</tr>
+<tr>
+<td>49</td>
+<td>0.999433</td>
+<td>0.001454</td>
+<td>0.004461516</td>
+<td>1.860006</td>
+</tr>
+</tbody>
+</table>
+<p>上述只展示第 0、24、49 个节点；Ḡ 使用了全部 50
+个节点及其权重。字符分数还需要将该字符所有 512 个坐标相加，MSU
+分数再将其全部字符分数相加。</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>MSU</th>
+<th>文本</th>
+<th>字符区间[start,end)</th>
+<th>真值</th>
+<th>归因分数</th>
+<th>仅重要性</th>
+<th>仅文本</th>
+<th>融合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>POST</td>
+<td>[0,4)</td>
+<td>0</td>
+<td>-0.129077</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>/tienda1</td>
+<td>[4,12)</td>
+<td>0</td>
+<td>0.058084</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>/<code>-alert(1)&amp;quot;&amp;gt;&amp;#x27;onload=&amp;quot;</code>&lt;svg</td>
+<td>[12,39)</td>
+<td>1</td>
+<td>2.190810</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>/1='</td>
+<td>[39,43)</td>
+<td>1</td>
+<td>-0.118016</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>/pagar.jsp</td>
+<td>[43,53)</td>
+<td>0</td>
+<td>-0.172384</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>modo=entrar</td>
+<td>[53,64)</td>
+<td>0</td>
+<td>0.190641</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>precio=8569</td>
+<td>[64,75)</td>
+<td>0</td>
+<td>0.118282</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>B1=Confirmar</td>
+<td>[75,87)</td>
+<td>0</td>
+<td>-0.294112</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>以真值恶意 MSU 2 为例，它的 10 维特征为：</p>
+<pre class="text"><code>[2.190810, 0.190641, 0.118282, 0.058084, -0.118016, -0.129077, -0.172384, -0.294112, 0.000000, 0.000000]</code></pre>
+<p>第 0 维对应自身，其后非补零部分对应兄弟 MSU 索引 [5, 6, 1, 3, 0, 4,
+7]。同一字段的文本向量前 8 维为
+<code>[-0.008307, 0.031288, -0.289570, -0.052413, 0.039268, -0.096647, 0.001099, 0.048939]</code>，完整
+256 维向量范数为 1.000000。两者拼接构成该字段的 266 维输入。</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+<th>Jaccard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅重要性</td>
+<td>1.000000</td>
+<td>0.500000</td>
+<td>0.666667</td>
+<td>0.500000</td>
+</tr>
+<tr>
+<td>仅文本</td>
+<td>0.666667</td>
+<td>1.000000</td>
+<td>0.800000</td>
+<td>0.666667</td>
+</tr>
+<tr>
+<td>融合</td>
+<td>1.000000</td>
+<td>1.000000</td>
+<td>1.000000</td>
+<td>1.000000</td>
+</tr>
+</tbody>
+</table>
+<p><strong>怎样理解这条结果</strong>：一个原始攻击路径被 <code>/</code>
+分成两个真值恶意
+MSU。第二段分数为负，仅重要性漏掉它；仅文本找全两段但误报
+pagar.jsp；融合找全两段且消除了该误报。这展示了“一个载荷跨多个语义单元”的情况，不应把分数最高的单一字段当作全部攻击位置。</p>
+<h2 id="三种特征设置的受控消融">4. 三种特征设置的受控消融</h2>
+<h3 id="控制条件">4.1 控制条件</h3>
+<p>所有设置使用同一份已有 TextCNN、同一份 50 点归因、同一套 Nomic
+参数。原版采样及类别平衡只执行一次，并给每条字段样本附上
+<code>(训练请求索引, MSU索引)</code>；三种特征严格复用这些身份及其顺序。</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>实际值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>检测器训练</td>
+<td>500 条请求，1 轮，检测器seed=0</td>
+</tr>
+<tr>
+<td>位置标注</td>
+<td>同一批50条攻击请求；占400条有归因训练请求的12.5%</td>
+</tr>
+<tr>
+<td>字段平衡前</td>
+<td>498</td>
+</tr>
+<tr>
+<td>字段平衡后</td>
+<td>126 条，标签计数 {'0': 63, '1': 63}</td>
+</tr>
+<tr>
+<td>测试</td>
+<td>同一批40条攻击请求，427个非方法MSU</td>
+</tr>
+<tr>
+<td>抽样与平衡种子</td>
+<td>888</td>
+</tr>
+<tr>
+<td>随机森林种子</td>
+<td>888、889、890；只改变森林随机性，不重抽训练数据</td>
+</tr>
+<tr>
+<td>随机森林参数</td>
+<td>均为上游 RandomForestClassifier 默认配置</td>
+</tr>
+<tr>
+<td>有效覆盖</td>
+<td>三设置、三种子均评价全部40条，无跳过或补选</td>
+</tr>
+<tr>
+<td>特征检查</td>
+<td>融合矩阵前10列/后256列分别与两个单独特征矩阵完全相同</td>
+</tr>
+</tbody>
+</table>
+<p>这里“仅文本”只移除了定位输入中的重要性特征；其训练请求仍沿用原版按归因分数优先选取的同一批请求。所以它是<strong>固定采样策略下的特征消融</strong>，不能据此声称构建了完全不依赖梯度的独立系统。</p>
+<p>随机森林默认
+<code>max_features="sqrt"</code>。输入维数变化也会改变每次分裂考虑的特征数；本轮结论描述默认定位器下的实际表现，不把差异解释为已剥离模型容量影响的纯因果效应。</p>
+<h3 id="同原运行种子-888-的直接对比">4.2 同原运行种子 888
+的直接对比</h3>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>维数</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+<th>Jaccard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅重要性</td>
+<td>10</td>
+<td>0.573883</td>
+<td>0.928571</td>
+<td>0.604985</td>
+<td>0.535788</td>
+</tr>
+<tr>
+<td>仅文本</td>
+<td>256</td>
+<td>0.711458</td>
+<td>0.887500</td>
+<td>0.771429</td>
+<td>0.707292</td>
+</tr>
+<tr>
+<td>融合</td>
+<td>266</td>
+<td>0.831250</td>
+<td>0.908929</td>
+<td>0.851172</td>
+<td>0.815179</td>
+</tr>
+</tbody>
+</table>
+<p>融合设置 seed=888 的 Precision、F1、Jaccard
+与此前官方定位脚本输出一致，Recall 仅有浮点求平均次序引起的约 2.2×10⁻¹⁶
+差异。这验证了固定样本的消融入口没有悄悄更换原版融合基线。</p>
+<h3 id="三个森林种子的均值与样本标准差">4.3
+三个森林种子的均值与样本标准差</h3>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>Precision 均值</th>
+<th>Recall 均值</th>
+<th>F1 均值 ± SD</th>
+<th>Jaccard 均值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅重要性</td>
+<td>0.599458</td>
+<td>0.928571</td>
+<td>0.619773 ± 0.012807</td>
+<td>0.555808</td>
+</tr>
+<tr>
+<td>仅文本</td>
+<td>0.711921</td>
+<td>0.916667</td>
+<td>0.780179 ± 0.031346</td>
+<td>0.709144</td>
+</tr>
+<tr>
+<td>融合</td>
+<td>0.813125</td>
+<td>0.939286</td>
+<td>0.852091 ± 0.002900</td>
+<td>0.805188</td>
+</tr>
+</tbody>
+</table>
+<p>三次运行固定了检测器、标注请求和类别平衡，只检查森林随机性的敏感程度。这里的
+SD 不包含检测器训练与位置标注抽样的变化，也不是泛化置信区间。</p>
+<p>本轮仅重要性召回较高但精确率低，案例 2、3
+显示它会产生大量字段误报；仅文本减少了误报，但在案例 1 漏掉真正的
+ciudad；融合的整体 F1、Jaccard 最好，案例 4 也体现了两类线索互补。案例 3
+同时明确展示：融合可能损害一个原本由文本分支正确定位的样本。当前证据支持在这组小样本上继续研究融合，尚不能直接推广到全量
+FPAD、OOD 或工控场景。</p>
+<h2 id="运行与核查">5. 运行与核查</h2>
+<p>在组会分享目录运行：</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="va">PYTHONPYCACHEPREFIX</span><span class="op">=</span>.cache/pycache <span class="ex">WebSpotter-work/.venv/bin/python</span> <span class="at">-u</span> WebSpotter-work/trace_ablation.py</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="ex">WebSpotter-work/.venv/bin/python</span> WebSpotter-work/make_trace_report.py</span></code></pre></div>
+<p>trace_ablation.py 强制离线使用已缓存模型；生成同目录下的
+ablation.csv、ablation_summary.json、sample_identities.json、feature_matrices.npz、predictions.json、四条
+trace.json/tensors.npz
+和三个种子888定位模型。重新运行会覆盖这一分析目录的同名产物；原 smoke
+训练与归因文件保持原样。</p>
+<p>数值验证覆盖：每种方法的样本身份、融合特征精确拼接、完整测试覆盖、原融合基线复核、直接
+embedding
+前向与原模型一致、手工50点加权积分与Captum一致、字符→MSU聚合与已有分数一致。官方源码仓库没有修改。</p>
+<h2 id="学完这轮应能回答的问题">6. 学完这轮应能回答的问题</h2>
+<ol type="1">
+<li>同样叫 embedding，检测器字符嵌入与 Nomic
+字段嵌入各自服务什么任务？</li>
+<li>为什么案例 3 的真实攻击字段可以有负归因？解释的类别到底是谁？</li>
+<li>为什么完整性残差接近零，仍不能保证定位正确？</li>
+<li>10
+维重要性向量如何体现同一请求内的相对背景？哪些上下文没有进入文本分支？</li>
+<li>为什么案例 4 需要输出多个恶意位置？语义切分是否会切开一个载荷？</li>
+<li>工控迁移时，应如何重新定义语义单元、上下文和真值，使位置标签与检测器关注点不被混为一谈？</li>
+</ol>
+<p>下一步可以先按案例 3
+做小规模归因目标对照，再决定扩大样本；本轮没有自动启动全量训练或服务器实验。</p>
+<h2 id="附可直接对照的源码主体">附：可直接对照的源码主体</h2>
+<p>下列函数由本次官方源码解析生成，省去注释和
+docstring，保留可执行逻辑。参数与上下文请结合上方原文件链接阅读。</p>
+<p><a
+href="../../../WebSpotter-reproduction/core/preprocess/tokenize_with_alignment.py" title="源码行 254">core/preprocess/tokenize_with_alignment.py
+· char_tokenizer_with_http_level_alignment</a></p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> char_tokenizer_with_http_level_alignment(req: RequestInfo):</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    tokenized_request <span class="op">=</span> []</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    alignment <span class="op">=</span> []</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    group <span class="op">=</span> get_http_level_split(req)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> p <span class="kw">in</span> group:</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>        decoded_p <span class="op">=</span> unquote_plus(p, encoding<span class="op">=</span><span class="st">&#39;utf-8&#39;</span>, errors<span class="op">=</span><span class="st">&#39;replace&#39;</span>)</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>        p_list <span class="op">=</span> <span class="bu">list</span>(decoded_p)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>        tokenized_request.extend(p_list)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>        alignment.append([decoded_p, p_list])</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (tokenized_request, alignment)</span></code></pre></div>
+<p><a
+href="../../../WebSpotter-reproduction/localization/post_explain/explain.py" title="源码行 104">localization/post_explain/explain.py
+· tokens_to_padded_indices</a></p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tokens_to_padded_indices(chars, word2id, max_len, pad_token<span class="op">=</span><span class="st">&#39;&lt;PAD&gt;&#39;</span>, unk_token<span class="op">=</span><span class="st">&#39;&lt;UNK&gt;&#39;</span>):</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    indices <span class="op">=</span> [word2id.get(char, word2id.get(unk_token, <span class="dv">0</span>)) <span class="cf">for</span> char <span class="kw">in</span> chars]</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    pad_length <span class="op">=</span> max_len <span class="op">-</span> <span class="bu">len</span>(indices)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> pad_length <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>        indices <span class="op">+=</span> [word2id.get(pad_token, <span class="dv">0</span>)] <span class="op">*</span> pad_length</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>        indices <span class="op">=</span> indices[:max_len]</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> indices</span></code></pre></div>
+<p><a
+href="../../../WebSpotter-reproduction/model/cnn/textcnn.py" title="源码行 24">model/cnn/textcnn.py
+· forward</a></p>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> forward(<span class="va">self</span>, x):</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> <span class="va">self</span>.embedding(x)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> x.unsqueeze(<span class="dv">1</span>)</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> [conv(x).squeeze(<span class="dv">3</span>) <span class="cf">for</span> conv <span class="kw">in</span> <span class="va">self</span>.convs]</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> [F.max_pool1d(item, item.size(<span class="dv">2</span>)).squeeze(<span class="dv">2</span>) <span class="cf">for</span> item <span class="kw">in</span> x]</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> torch.cat(x, <span class="dv">1</span>)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> <span class="va">self</span>.dropout(x)</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> <span class="va">self</span>.fc1(x)</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> <span class="va">self</span>.fc2(x)</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x</span></code></pre></div>
+<p><a
+href="../../../WebSpotter-reproduction/localization/post_explain/explain.py" title="源码行 130">localization/post_explain/explain.py
+· aggregate_token_importance</a></p>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> aggregate_token_importance(scores_list, tokens_list, token_lengths_list):</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    aggregated_scores <span class="op">=</span> []</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    score_index <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (token, length) <span class="kw">in</span> <span class="bu">zip</span>(tokens_list, token_lengths_list):</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>        token_score <span class="op">=</span> <span class="bu">sum</span>(scores_list[score_index:score_index <span class="op">+</span> length])</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>        aggregated_scores.append((token, token_score))</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>        score_index <span class="op">+=</span> length</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> aggregated_scores</span></code></pre></div>
+<p><a
+href="../../../WebSpotter-reproduction/localization/binary_based/local_embedding.py" title="源码行 22">localization/binary_based/local_embedding.py
+· predict_batch</a></p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> predict_batch(<span class="va">self</span>, sentences: <span class="bu">list</span>) <span class="op">-&gt;</span> <span class="bu">list</span>:</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(sentences) <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> []</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    prefix_sentences <span class="op">=</span> []</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> sentence <span class="kw">in</span> sentences:</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>        prefix_sentences.append(<span class="va">self</span>.prefix <span class="op">+</span> sentence)</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="va">self</span>.model_name <span class="op">==</span> <span class="st">&#39;nomic-v1&#39;</span>:</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>        embeddings <span class="op">=</span> <span class="va">self</span>.model.encode(prefix_sentences)</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>        embeddings <span class="op">=</span> embeddings.tolist()</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> <span class="va">self</span>.model_name <span class="op">==</span> <span class="st">&#39;nomic-v1.5&#39;</span>:</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>        embeddings <span class="op">=</span> <span class="va">self</span>.model.encode(prefix_sentences, convert_to_tensor<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>        embeddings <span class="op">=</span> F.layer_norm(embeddings, normalized_shape<span class="op">=</span>(embeddings.shape[<span class="dv">1</span>],))</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>        embeddings <span class="op">=</span> embeddings[:, :<span class="va">self</span>.dim]</span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>        embeddings <span class="op">=</span> F.normalize(embeddings, p<span class="op">=</span><span class="dv">2</span>, dim<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>        embeddings <span class="op">=</span> embeddings.tolist()</span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f&#39;Unsupported model name: </span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>model_name<span class="sc">}</span><span class="ss">&#39;</span>)</span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (i, sentence) <span class="kw">in</span> <span class="bu">enumerate</span>(sentences):</span>
+<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.cache[sentence] <span class="op">=</span> embeddings[i]</span>
+<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> embeddings</span></code></pre></div>
+</body>
+</html>
